@@ -8,7 +8,8 @@
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:#07070A;color:#ECEAE4;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+body{background:#07070A;color:#ECEAE4;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6;cursor:none}
+@media(pointer:coarse){body{cursor:auto}}
 a{text-decoration:none;color:inherit}
 ::selection{background:#FF6B35;color:#fff}
 
@@ -20,6 +21,15 @@ a{text-decoration:none;color:inherit}
   --ab:rgba(255,107,53,0.1);--as:rgba(255,107,53,0.2);
   --serif:'Fraunces',serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
 }
+
+/* ── CURSOR ── */
+#c-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:#fff;border-radius:50%;pointer-events:none;z-index:99999;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#c-ring{position:fixed;top:0;left:0;width:38px;height:38px;border:1.5px solid rgba(255,255,255,.55);border-radius:50%;pointer-events:none;z-index:99998;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s}
+.c-big #c-dot{width:14px;height:14px}
+.c-big #c-ring{width:52px;height:52px;border-color:rgba(255,107,53,.7)}
+
+/* ── SCROLL PROGRESS ── */
+#scroll-line{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--a),var(--al));width:0%;z-index:9999;pointer-events:none}
 
 /* ── NAV ── */
 #nav{position:fixed;inset:0 0 auto 0;z-index:900;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;border-bottom:1px solid transparent;transition:all .35s}
@@ -45,25 +55,26 @@ a{text-decoration:none;color:inherit}
 .float-pill:hover{transform:translateY(-2px);box-shadow:0 12px 56px rgba(0,0,0,.7)}
 .float-pill .fp-btn{background:var(--a);color:#fff;border-radius:100px;padding:7px 18px;font-size:12px;font-weight:600;letter-spacing:.02em}
 
-/* ── VSL HERO ── */
+/* ── HERO ── */
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;position:relative;overflow:hidden}
 .hero-noise{position:absolute;inset:0;opacity:.028;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:256px}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);background-size:100px 100px;mask-image:radial-gradient(ellipse 85% 75% at 50% 45%,black 20%,transparent 72%)}
 .hero-orb-c{position:absolute;top:-10%;left:50%;width:1000px;height:700px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 20%,rgba(255,107,53,.11) 0%,rgba(255,107,53,.04) 40%,transparent 70%);pointer-events:none;animation:orbPulse 14s ease-in-out infinite}
 .hero-orb-l{position:absolute;bottom:5%;left:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,107,53,.06) 0%,transparent 60%);pointer-events:none;animation:orbDrift 18s ease-in-out infinite}
 .hero-orb-r{position:absolute;top:20%;right:-8%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,107,53,.05) 0%,transparent 60%);pointer-events:none;animation:orbDrift 22s ease-in-out infinite reverse}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 @keyframes orbPulse{0%,100%{opacity:.8;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
 @keyframes orbDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(15px,-20px)}}
-.hero-kicker{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--b2);border-radius:100px;padding:6px 16px;font-family:var(--mono);font-size:10px;color:var(--t1);letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px;background:rgba(14,14,18,.8);backdrop-filter:blur(8px);opacity:0;animation:up .7s ease .05s forwards}
+.hero-kicker{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--b2);border-radius:100px;padding:6px 16px;font-family:var(--mono);font-size:10px;color:var(--t1);letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px;background:rgba(14,14,18,.8);backdrop-filter:blur(8px)}
 .k-dot{width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 8px rgba(255,107,53,.6)}
-.hero h1{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(38px,4.8vw,68px);font-weight:400;line-height:1.05;letter-spacing:-.025em;margin-bottom:20px;opacity:0;animation:up .8s ease .18s forwards}
+.hero h1{position:relative;z-index:2;font-family:var(--serif);font-size:clamp(38px,4.8vw,68px);font-weight:400;line-height:1.05;letter-spacing:-.025em;margin-bottom:20px}
 .hero h1 .a{color:var(--a)}
 .hero h1 .i{font-style:italic;font-weight:300}
 .hero h1 .d{color:var(--t1)}
-.hero-body{position:relative;z-index:1;font-size:15px;font-weight:300;color:var(--t1);max-width:520px;margin:0 auto 32px;line-height:1.78;opacity:0;animation:up .8s ease .3s forwards}
+.hero-body{position:relative;z-index:2;font-size:15px;font-weight:300;color:var(--t1);max-width:520px;margin:0 auto 32px;line-height:1.78}
 
-/* VSL VIDEO PLAYER */
-.vsl-wrap{position:relative;z-index:1;width:100%;max-width:860px;margin:0 auto 32px;opacity:0;animation:up .9s ease .38s forwards}
+/* VSL */
+.vsl-wrap{position:relative;z-index:2;width:100%;max-width:860px;margin:0 auto 32px}
 .vsl-frame{border-radius:20px;overflow:hidden;border:1px solid rgba(255,107,53,.2);aspect-ratio:16/9;background:var(--s2);position:relative;cursor:pointer;transition:border-color .3s,box-shadow .3s;box-shadow:0 0 0 0 rgba(255,107,53,0)}
 .vsl-frame:hover{border-color:rgba(255,107,53,.45);box-shadow:0 0 80px rgba(255,107,53,.1)}
 .vsl-frame.playing{border-color:transparent;cursor:default}
@@ -71,28 +82,24 @@ a{text-decoration:none;color:inherit}
 .vsl-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);background-size:56px 56px}
 .vsl-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .4s}
 .vsl-frame.playing .vsl-overlay{opacity:0;pointer-events:none}
-.vsl-play{width:80px;height:80px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;transition:all .25s;box-shadow:0 0 0 0 rgba(255,107,53,.4),0 16px 48px rgba(255,107,53,.25)}
-.vsl-frame:hover .vsl-play{transform:scale(1.08);box-shadow:0 0 0 14px rgba(255,107,53,.1),0 20px 56px rgba(255,107,53,.35)}
+.vsl-play{width:80px;height:80px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;transition:all .25s;animation:ringPulse 3s ease-in-out infinite}
+.vsl-frame:hover .vsl-play{transform:scale(1.08);box-shadow:0 0 0 14px rgba(255,107,53,.1),0 20px 56px rgba(255,107,53,.35);animation:none}
 .vsl-play svg{width:26px;height:26px;margin-left:5px}
 .vsl-caption{font-family:var(--serif);font-size:17px;font-weight:400;color:var(--t0);letter-spacing:-.01em}
 .vsl-sub{font-family:var(--mono);font-size:10px;color:var(--t2);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .vsl-sub-dot{width:6px;height:6px;border-radius:50%;background:var(--a);animation:pulse 2.5s infinite}
 .vsl-iframe{position:absolute;inset:0;width:100%;height:100%;border:none;display:none}
 .vsl-frame.playing .vsl-iframe{display:block}
-/* glow ring animation */
 @keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(255,107,53,.4),0 16px 48px rgba(255,107,53,.25)}70%{box-shadow:0 0 0 18px rgba(255,107,53,0),0 16px 48px rgba(255,107,53,.25)}100%{box-shadow:0 0 0 0 rgba(255,107,53,0),0 16px 48px rgba(255,107,53,.25)}}
-.vsl-play{animation:ringPulse 3s ease-in-out infinite}
-.vsl-frame:hover .vsl-play{animation:none}
 
-.hero-ctas{position:relative;z-index:1;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;animation:up .8s ease .54s forwards}
+.hero-ctas{position:relative;z-index:2;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .btn-primary{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 28px;background:var(--a);color:#fff;border:none;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:.01em}
 .btn-primary:hover{background:var(--al);transform:translateY(-2px);box-shadow:0 10px 40px rgba(255,107,53,.35)}
 .btn-outline{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 28px;background:transparent;color:var(--t1);border:1px solid var(--b2);border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:400;cursor:pointer;transition:all .2s}
 .btn-outline:hover{color:var(--t0);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.03)}
-.hero-note{position:relative;z-index:1;font-family:var(--mono);font-size:10px;color:var(--t2);margin-top:16px;letter-spacing:.08em;opacity:0;animation:up .8s ease .66s forwards}
-@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-note{position:relative;z-index:2;font-family:var(--mono);font-size:10px;color:var(--t2);margin-top:16px;letter-spacing:.08em}
 
-/* ── METRICS BAND ── */
+/* ── METRICS ── */
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);background:var(--s1);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1)}
 .metric{padding:44px 40px;border-right:1px solid var(--b1);position:relative;overflow:hidden;transition:background .2s;cursor:default}
 .metric:last-child{border-right:none}
@@ -177,19 +184,6 @@ h2.dsp .i{font-style:italic;font-weight:300}
 .fp-n{font-size:13px;font-weight:500;color:var(--t0)}
 .fp-s{font-family:var(--mono);font-size:10px;color:var(--a);margin-top:3px;letter-spacing:.05em}
 
-/* ── VIDEO ── */
-.vid-bg{background:var(--s1);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1)}
-.vid-wrap{margin-top:68px;border-radius:24px;overflow:hidden;border:1px solid var(--b1);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;background:var(--s2);cursor:pointer;transition:border-color .25s}
-.vid-wrap:hover{border-color:rgba(255,107,53,.3)}
-.vid-bg-el{position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 50% 50%,rgba(255,107,53,.05),transparent);pointer-events:none}
-.vid-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.01) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.01) 1px,transparent 1px);background-size:64px 64px}
-.vid-inner{position:relative;z-index:1;text-align:center}
-.play{width:76px;height:76px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;transition:all .25s;box-shadow:0 0 0 0 rgba(255,107,53,.4)}
-.vid-wrap:hover .play{transform:scale(1.07);box-shadow:0 0 0 12px rgba(255,107,53,.12),0 0 40px rgba(255,107,53,.3)}
-.play svg{width:24px;height:24px;margin-left:4px}
-.vid-lbl{font-family:var(--serif);font-size:18px;font-weight:400;color:var(--t0)}
-.vid-sub{font-family:var(--mono);font-size:10px;color:var(--t2);margin-top:8px;letter-spacing:.1em;text-transform:uppercase}
-
 /* ── COMPARISON ── */
 .comp-wrap{margin-top:68px}
 .comp-header{display:grid;grid-template-columns:1.5fr 1fr 1fr;background:var(--s2);border:1px solid var(--b1);border-radius:20px 20px 0 0;overflow:hidden}
@@ -254,10 +248,8 @@ footer{border-top:1px solid var(--b1);padding:40px 44px;display:flex;align-items
 .f-logo svg{height:26px}
 .f-note{font-family:var(--mono);font-size:10px;color:var(--t2)}
 
-/* ── REVEAL ── */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s ease}
-.rv.on{opacity:1;transform:translateY(0)}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+/* ── REVEAL (GSAP manages these) ── */
+.rv{opacity:0;transform:translateY(26px)}
 
 /* ── RESPONSIVE ── */
 @media(max-width:860px){
@@ -289,9 +281,18 @@ footer{border-top:1px solid var(--b1);padding:40px 44px;display:flex;align-items
   .metrics{grid-template-columns:1fr 1fr}
   .faq-grid{gap:16px}
 }
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  #hero-canvas{display:none}
+  .rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+
+<div id="c-dot"></div>
+<div id="c-ring"></div>
+<div id="scroll-line"></div>
 
 <!-- NAV -->
 <nav id="nav">
@@ -305,7 +306,7 @@ footer{border-top:1px solid var(--b1);padding:40px 44px;display:flex;align-items
     <a href="#compare">Why us</a>
     <a href="#faq">FAQ</a>
   </div>
-  <a href="https://calendly.com/contentcred-strategy/content-distribution-strategy-call" target="_blank"><button class="nav-pill">Book a call</button></a>
+  <a href="https://calendly.com/contentcred-strategy/content-distribution-strategy-call" target="_blank"><button class="nav-pill mag">Book a call</button></a>
   <div class="hbg" onclick="openM()"><span></span><span></span><span></span></div>
 </nav>
 
@@ -322,15 +323,16 @@ footer{border-top:1px solid var(--b1);padding:40px 44px;display:flex;align-items
 <!-- FLOATING CTA -->
 <div class="float-cta" id="floatCta">
   <a href="https://calendly.com/contentcred-strategy/content-distribution-strategy-call" target="_blank">
-    <button class="float-pill">
+    <button class="float-pill mag">
       Start distributing your content
       <span class="fp-btn">Book free call →</span>
     </button>
   </a>
 </div>
 
-<!-- HERO VSL -->
+<!-- HERO -->
 <section class="hero">
+  <canvas id="hero-canvas"></canvas>
   <div class="hero-noise"></div>
   <div class="hero-grid"></div>
   <div class="hero-orb-c"></div>
@@ -345,7 +347,6 @@ footer{border-top:1px solid var(--b1);padding:40px 44px;display:flex;align-items
   </h1>
   <p class="hero-body">See exactly how the Affiliate Clipping System floods every short-form platform with your content — without you filming a single new video.</p>
 
-  <!-- VSL VIDEO -->
   <div class="vsl-wrap">
     <div class="vsl-frame" id="vslFrame" onclick="playVsl()">
       <div class="vsl-bg-el"></div>
@@ -367,8 +368,8 @@ footer{border-top:1px solid var(--b1);padding:40px 44px;display:flex;align-items
   </div>
 
   <div class="hero-ctas">
-    <a href="https://calendly.com/contentcred-strategy/content-distribution-strategy-call" target="_blank" class="btn-primary">Book a free strategy call <span style="opacity:.7">→</span></a>
-    <a href="#how" class="btn-outline">See how it works</a>
+    <a href="https://calendly.com/contentcred-strategy/content-distribution-strategy-call" target="_blank" class="btn-primary mag">Book a free strategy call <span style="opacity:.7">→</span></a>
+    <a href="#how" class="btn-outline mag">See how it works</a>
   </div>
   <p class="hero-note">30-minute call &nbsp;·&nbsp; No prep &nbsp;·&nbsp; Zero obligation</p>
 </section>
@@ -376,9 +377,9 @@ footer{border-top:1px solid var(--b1);padding:40px 44px;display:flex;align-items
 <!-- METRICS -->
 <div class="metrics">
   <div class="metric rv"><div class="m-lbl">Curator accounts</div><div class="m-val"><span class="a" data-to="30" data-suf="+">0+</span></div><div class="m-sub">Dedicated fan pages per campaign</div></div>
-  <div class="metric rv d1"><div class="m-lbl">Monthly reach</div><div class="m-val"><span data-to="10" data-suf="M+ views">0M+ views</span></div><div class="m-sub">From content you already filmed</div></div>
-  <div class="metric rv d2"><div class="m-lbl">Upfront cost</div><div class="m-val"><span class="a">$0</span></div><div class="m-sub">Pay only when views are delivered</div></div>
-  <div class="metric rv d3"><div class="m-lbl">Better economics</div><div class="m-val"><span data-to="200" data-suf="×">0×</span></div><div class="m-sub">vs. paid ads at equivalent reach</div></div>
+  <div class="metric rv"><div class="m-lbl">Monthly reach</div><div class="m-val"><span data-to="10" data-suf="M+ views">0M+ views</span></div><div class="m-sub">From content you already filmed</div></div>
+  <div class="metric rv"><div class="m-lbl">Upfront cost</div><div class="m-val"><span class="a">$0</span></div><div class="m-sub">Pay only when views are delivered</div></div>
+  <div class="metric rv"><div class="m-lbl">Better economics</div><div class="m-val"><span data-to="200" data-suf="×">0×</span></div><div class="m-sub">vs. paid ads at equivalent reach</div></div>
 </div>
 
 <!-- TICKER -->
@@ -421,10 +422,10 @@ footer{border-top:1px solid var(--b1);padding:40px 44px;display:flex;align-items
   <h2 class="dsp rv">From long-form to <em>everywhere</em><br>in four steps</h2>
   <p class="lead rv">No slow onboarding. No confusing process. Book a call — we handle everything.</p>
   <div class="steps">
-    <div class="sc rv d1"><div class="sc-num">01 — Strategy</div><div class="sc-ico">📞</div><h3>Jump on a strategy call</h3><p>Bring yourself and your content. We audit your best videos, map clip potential, and design a distribution strategy specific to your niche and offer. 30 minutes, no prep needed.</p><div class="sc-line"></div></div>
-    <div class="sc rv d2"><div class="sc-num">02 — Production</div><div class="sc-ico">✂️</div><h3>We clip and curate</h3><p>We extract the highest-converting moments from your long-form content and build platform-native clips. Each one is engineered to hook in the first three seconds and pull viewers toward your offer.</p><div class="sc-line"></div></div>
-    <div class="sc rv d1"><div class="sc-num">03 — Distribution</div><div class="sc-ico">🚀</div><h3>We launch the wave</h3><p>Our network of 30+ affiliate curators posts from their own accounts across TikTok, Reels, Shorts, and X — wave after wave, every day, reaching audiences that have never seen you before.</p><div class="sc-line"></div></div>
-    <div class="sc rv d2"><div class="sc-num">04 — Results</div><div class="sc-ico">📊</div><h3>Pay only for results</h3><p>Curators earn $1–2 per 1,000 views delivered. No views, no pay. You never spend a dollar until your content is actively building your audience across every platform — week after week.</p><div class="sc-line"></div></div>
+    <div class="sc rv"><div class="sc-num">01 — Strategy</div><div class="sc-ico">📞</div><h3>Jump on a strategy call</h3><p>Bring yourself and your content. We audit your best videos, map clip potential, and design a distribution strategy specific to your niche and offer. 30 minutes, no prep needed.</p><div class="sc-line"></div></div>
+    <div class="sc rv"><div class="sc-num">02 — Production</div><div class="sc-ico">✂️</div><h3>We clip and curate</h3><p>We extract the highest-converting moments from your long-form content and build platform-native clips. Each one is engineered to hook in the first three seconds and pull viewers toward your offer.</p><div class="sc-line"></div></div>
+    <div class="sc rv"><div class="sc-num">03 — Distribution</div><div class="sc-ico">🚀</div><h3>We launch the wave</h3><p>Our network of 30+ affiliate curators posts from their own accounts across TikTok, Reels, Shorts, and X — wave after wave, every day, reaching audiences that have never seen you before.</p><div class="sc-line"></div></div>
+    <div class="sc rv"><div class="sc-num">04 — Results</div><div class="sc-ico">📊</div><h3>Pay only for results</h3><p>Curators earn $1–2 per 1,000 views delivered. No views, no pay. You never spend a dollar until your content is actively building your audience across every platform — week after week.</p><div class="sc-line"></div></div>
   </div>
 </div></div>
 </div>
@@ -510,9 +511,9 @@ footer{border-top:1px solid var(--b1);padding:40px 44px;display:flex;align-items
     <div class="faq-left rv">
       <h3>Everything you need to know about ContentCred</h3>
       <p>Can't find your answer here? Book a free strategy call and we'll walk you through everything in 30 minutes.</p>
-      <a href="https://calendly.com/contentcred-strategy/content-distribution-strategy-call" target="_blank" class="faq-cta">Book a call →</a>
+      <a href="https://calendly.com/contentcred-strategy/content-distribution-strategy-call" target="_blank" class="faq-cta mag">Book a call →</a>
     </div>
-    <div class="faq-items rv d1">
+    <div class="faq-items rv">
       <div class="fi">
         <button class="fq" onclick="tFaq(this)">What exactly is an Affiliate Clipping System?<span class="fi-icon"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 1v9M1 5.5h9"/></svg></span></button>
         <div class="fa"><div class="fa-in">A network of independent content curators who create dedicated fan pages for your brand on TikTok, Reels, YouTube Shorts, and X. They clip your existing long-form content and post it from their own accounts — each curator paid $1–2 per 1,000 views. You get massive reach without creating anything new or paying anything upfront.</div></div>
@@ -549,7 +550,7 @@ footer{border-top:1px solid var(--b1);padding:40px 44px;display:flex;align-items
     <h2>Ready to turn your content<br>into a <em>distribution engine?</em></h2>
     <p class="lead" style="margin:0 auto 56px">Book a free 15-minute strategy call. We will map out exactly how clip distribution works for your content and your offer.</p>
     <div class="cta-box">
-      <a href="https://calendly.com/contentcred-strategy/content-distribution-strategy-call" target="_blank" class="btn-primary">Book your free strategy call <span style="opacity:.7">→</span></a>
+      <a href="https://calendly.com/contentcred-strategy/content-distribution-strategy-call" target="_blank" class="btn-primary mag">Book your free strategy call <span style="opacity:.7">→</span></a>
       <div class="trust">
         <span>30-minute call</span><span class="trust-sep">·</span>
         <span>No prep needed</span><span class="trust-sep">·</span>
@@ -568,23 +569,49 @@ footer{border-top:1px solid var(--b1);padding:40px 44px;display:flex;align-items
   <div class="f-note">© 2026 ContentCred · contentcred.com · Performance-Based Content Distribution</div>
 </footer>
 
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
 <script>
-/* NAV */
-addEventListener('scroll',()=>{
+/* ── CUSTOM CURSOR ── */
+const dot=document.getElementById('c-dot');
+const ring=document.getElementById('c-ring');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+document.querySelectorAll('a,button,.mag').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('c-big'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('c-big'));
+});
+(function cursorLoop(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(cursorLoop);
+})();
+
+/* ── SCROLL PROGRESS ── */
+const sl=document.getElementById('scroll-line');
+window.addEventListener('scroll',()=>{
+  sl.style.width=((scrollY/(document.body.scrollHeight-innerHeight))*100)+'%';
+},{passive:true});
+
+/* ── NAV + FLOAT CTA ── */
+window.addEventListener('scroll',()=>{
   document.getElementById('nav').classList.toggle('stuck',scrollY>50);
   document.getElementById('floatCta').classList.toggle('show',scrollY>600);
-});
+},{passive:true});
 
-/* SMOOTH SCROLL */
+/* ── SMOOTH SCROLL ── */
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-  e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+  e.preventDefault();
+  document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
 }));
 
-/* MOBILE */
+/* ── MOBILE MENU ── */
 function openM(){document.getElementById('mob').classList.add('open')}
 function closeM(){document.getElementById('mob').classList.remove('open')}
 
-/* FAQ */
+/* ── FAQ ── */
 function tFaq(btn){
   const item=btn.parentElement;
   const wasOpen=item.classList.contains('open');
@@ -592,19 +619,19 @@ function tFaq(btn){
   if(!wasOpen)item.classList.add('open');
 }
 
-/* COUNTERS */
+/* ── COUNTERS ── */
 function runCounter(el){
   if(el.dataset.done)return;
   el.dataset.done='1';
   const to=+el.dataset.to,suf=el.dataset.suf||'';
-  let n=0;const dur=1800,fps=60,steps=dur/(1000/fps);
+  let n=0;const steps=108;
   const t=setInterval(()=>{
     n+=to/steps;if(n>=to){n=to;clearInterval(t)}
     el.textContent=Math.round(n)+suf;
-  },1000/fps);
+  },1000/60);
 }
 
-/* VSL PLAY */
+/* ── VSL ── */
 function playVsl(){
   const frame=document.getElementById('vslFrame');
   const iframe=document.getElementById('vslIframe');
@@ -613,16 +640,111 @@ function playVsl(){
   frame.classList.add('playing');
 }
 
-/* REVEAL */
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(!e.isIntersecting)return;
-    e.target.classList.add('on');
-    e.target.querySelectorAll('[data-to]').forEach(runCounter);
-    io.unobserve(e.target);
+/* ── GSAP ── */
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.from('.hero-kicker',{opacity:0,y:18,duration:.7,delay:.1,ease:'power2.out'});
+gsap.from('.hero h1',    {opacity:0,y:28,duration:.85,delay:.22,ease:'power2.out'});
+gsap.from('.hero-body',  {opacity:0,y:20,duration:.8, delay:.34,ease:'power2.out'});
+gsap.from('.vsl-wrap',   {opacity:0,y:28,duration:.9, delay:.44,ease:'power2.out'});
+gsap.from('.hero-ctas',  {opacity:0,y:18,duration:.8, delay:.56,ease:'power2.out'});
+gsap.from('.hero-note',  {opacity:0,y:12,duration:.7, delay:.64,ease:'power2.out'});
+
+gsap.to('.hero-orb-c',{yPercent:30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.2}});
+gsap.to('.hero-grid', {yPercent:18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+
+document.querySelectorAll('.rv').forEach(el=>{
+  gsap.fromTo(el,
+    {opacity:0,y:28},
+    {opacity:1,y:0,duration:.75,ease:'power2.out',
+     scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none none'},
+     onStart(){el.querySelectorAll('[data-to]').forEach(runCounter)}
+    }
+  );
+});
+
+['.steps .sc','.fc-nodes .fn','.vs-row .vs'].forEach(sel=>{
+  const els=[...document.querySelectorAll(sel)];
+  if(!els.length)return;
+  gsap.fromTo(els,
+    {opacity:0,y:32},
+    {opacity:1,y:0,duration:.7,stagger:.1,ease:'power2.out',
+     scrollTrigger:{trigger:els[0].parentElement,start:'top 85%',toggleActions:'play none none none'}}
+  );
+});
+
+/* ── MAGNETIC BUTTONS ── */
+document.querySelectorAll('.mag').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)*.35;
+    const y=(e.clientY-r.top-r.height/2)*.35;
+    gsap.to(btn,{x,y,duration:.3,ease:'power2.out'});
   });
-},{threshold:.07,rootMargin:'0px 0px -32px 0px'});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  btn.addEventListener('mouseleave',()=>{
+    gsap.to(btn,{x:0,y:0,duration:.5,ease:'elastic.out(1,.5)'});
+  });
+});
+
+/* ── THREE.JS HERO ── */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const canvas=document.getElementById('hero-canvas');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setSize(canvas.offsetWidth,canvas.offsetHeight);
+
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(60,canvas.offsetWidth/canvas.offsetHeight,.1,100);
+  cam.position.z=4.5;
+
+  const isMob=innerWidth<768;
+  const COUNT=isMob?800:1600;
+  const pos=new Float32Array(COUNT*3);
+  const phi=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<COUNT;i++){
+    const y=1-(i/(COUNT-1))*2;
+    const r=Math.sqrt(1-y*y);
+    pos[i*3]=Math.cos(phi*i)*r*1.8;
+    pos[i*3+1]=y*1.8;
+    pos[i*3+2]=Math.sin(phi*i)*r*1.8;
+  }
+  const pGeo=new THREE.BufferGeometry();
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xFF6B35,size:isMob?.013:.009,transparent:true,opacity:.55,sizeAttenuation:true})));
+
+  const ico=new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.15,1),
+    new THREE.MeshBasicMaterial({color:0xFF6B35,wireframe:true,transparent:true,opacity:.11})
+  );
+  scene.add(ico);
+
+  const ambN=160, ambP=new Float32Array(ambN*3);
+  for(let i=0;i<ambN;i++){ambP[i*3]=(Math.random()-.5)*9;ambP[i*3+1]=(Math.random()-.5)*9;ambP[i*3+2]=(Math.random()-.5)*4;}
+  const aGeo=new THREE.BufferGeometry();
+  aGeo.setAttribute('position',new THREE.BufferAttribute(ambP,3));
+  scene.add(new THREE.Points(aGeo,new THREE.PointsMaterial({color:0xffffff,size:.025,transparent:true,opacity:.12,sizeAttenuation:true})));
+
+  let tmx=0,tmy=0,cx=0,cy=0;
+  document.addEventListener('mousemove',e=>{tmx=(e.clientX/innerWidth-.5)*.6;tmy=(e.clientY/innerHeight-.5)*-.4});
+  window.addEventListener('resize',()=>{
+    renderer.setSize(canvas.offsetWidth,canvas.offsetHeight);
+    cam.aspect=canvas.offsetWidth/canvas.offsetHeight;
+    cam.updateProjectionMatrix();
+  });
+
+  const clk=new THREE.Clock();
+  (function tick(){
+    const t=clk.getElapsedTime();
+    cx+=(tmx-cx)*.04; cy+=(tmy-cy)*.04;
+    cam.position.x=cx; cam.position.y=cy;
+    cam.lookAt(0,0,0);
+    ico.rotation.x=t*.07; ico.rotation.y=t*.11;
+    scene.children[0].rotation.y=t*.04;
+    renderer.render(scene,cam);
+    requestAnimationFrame(tick);
+  })();
+})();
 </script>
 </body>
 </html>
