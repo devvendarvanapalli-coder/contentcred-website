@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mukttha Interiors — Architecture & Interior Design, Hyderabad</title>
+  <meta name="description" content="Mukttha Interiors — Premier interior design and construction firm in Hyderabad, South India. 380+ projects delivered since 2012." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0D0D0D;
+      --dark: #1A1A1A;
+      --dark2: #222222;
+      --cyan: #00D4E8;
+      --cyan-dim: rgba(0, 212, 232, 0.15);
+      --cyan-glow: rgba(0, 212, 232, 0.3);
+      --white: #FFFFFF;
+      --gray: #999999;
+      --gray-light: #CCCCCC;
+      --font-heading: 'Syne', sans-serif;
+      --font-body: 'Space Grotesk', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--gray);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: none;
+    }
+    ::selection { background: var(--cyan); color: var(--black); }
+    h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); color: var(--white); }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: none; }
+
+    /* ===== CUSTOM CURSOR ===== */
+    #cursor-dot {
+      width: 6px; height: 6px;
+      background: var(--white);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+    }
+    #cursor-ring {
+      width: 32px; height: 32px;
+      border: 1.5px solid rgba(255,255,255,0.7);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, border-color 0.3s, background 0.3s, transform 0.08s ease-out;
+    }
+    body.cursor-hover #cursor-ring {
+      background: rgba(0, 212, 232, 0.2);
+      border-color: var(--cyan);
+      width: 40px; height: 40px;
+    }
+    body.cursor-hover #cursor-dot {
+      background: var(--cyan);
+      width: 8px; height: 8px;
+    }
+
+    /* ===== NAVIGATION ===== */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+    }
+    #nav.scrolled {
+      background: rgba(13, 13, 13, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 14px 60px;
+      border-bottom: 1px solid rgba(0, 212, 232, 0.1);
+    }
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-logo .bracket {
+      color: var(--cyan);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--cyan);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-phone {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+    }
+    .btn-quote {
+      background: var(--cyan);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border: none;
+      outline: none;
+      display: inline-block;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .btn-quote:hover {
+      background: #00F5FF;
+      box-shadow: 0 0 24px var(--cyan-glow);
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: none;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--white);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(13,13,13,0.98);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--cyan); }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      background: var(--black);
+    }
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 10;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+    .hero-overlay > * { pointer-events: auto; }
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      color: var(--cyan);
+      border: 1px solid rgba(0, 212, 232, 0.35);
+      padding: 7px 18px;
+      margin-bottom: 32px;
+      animation: fadeSlideDown 1s 0.3s both;
+    }
+    .hero-h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(3.5rem, 7vw, 8rem);
+      font-weight: 800;
+      line-height: 1.0;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      animation: fadeSlideUp 1s 0.5s both;
+      position: relative;
+    }
+    .hero-h1 .line-em {
+      display: block;
+      font-style: italic;
+      background: linear-gradient(135deg, #00D4E8, #00F5FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: glitch 6s 2s infinite;
+    }
+    @keyframes glitch {
+      0%, 94%, 100% { transform: none; text-shadow: none; }
+      95% { transform: translate(-2px, 1px); text-shadow: 2px 0 var(--cyan); }
+      96% { transform: translate(2px, -1px); text-shadow: -2px 0 rgba(255,0,200,0.5); }
+      97% { transform: translate(-1px, 0); text-shadow: 1px 0 var(--cyan); }
+      98% { transform: none; }
+    }
+    .hero-para {
+      max-width: 580px;
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1.8;
+      margin-bottom: 44px;
+      animation: fadeSlideUp 1s 0.8s both;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeSlideUp 1s 1s both;
+    }
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border: none;
+      display: inline-block;
+      transition: all 0.25s;
+    }
+    .btn-primary:hover {
+      background: #00F5FF;
+      box-shadow: 0 0 32px var(--cyan-glow);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 34px;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      display: inline-block;
+      transition: all 0.25s;
+    }
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 20px var(--cyan-glow);
+    }
+    .hero-arrow {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: bounce 2s 1.5s infinite;
+      color: var(--cyan);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .hero-arrow-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--cyan));
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== KEYFRAMES ===== */
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== TICKER ===== */
+    #ticker {
+      background: var(--dark);
+      border-top: 1px solid rgba(0,212,232,0.12);
+      border-bottom: 1px solid rgba(0,212,232,0.12);
+      overflow: hidden;
+      padding: 14px 0;
+      position: relative;
+      z-index: 5;
+    }
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 30s linear infinite;
+    }
+    .ticker-item {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.78rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      padding: 0 30px;
+      flex-shrink: 0;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== SECTION COMMONS ===== */
+    section { padding: 100px 60px; }
+    .section-label {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .section-heading .accent {
+      font-style: italic;
+      background: linear-gradient(135deg, #00D4E8, #00F5FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .section-heading.dark-accent .accent {
+      color: var(--cyan);
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    /* ===== SERVICES ===== */
+    #services {
+      background: var(--dark);
+      background-image:
+        linear-gradient(rgba(0,212,232,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,232,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .services-inner {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 80px;
+      align-items: start;
+    }
+    .services-left {}
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 50px;
+    }
+    .service-card {
+      background: var(--black);
+      border-left: 3px solid var(--cyan);
+      padding: 32px 28px;
+      position: relative;
+      transition: background 0.3s, box-shadow 0.3s;
+      cursor: none;
+    }
+    .service-card:hover {
+      background: rgba(0, 212, 232, 0.05);
+      box-shadow: inset 0 0 40px rgba(0, 212, 232, 0.04), 0 0 0 1px rgba(0,212,232,0.1);
+    }
+    .service-num {
+      font-family: 'Courier New', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--cyan);
+      opacity: 0.5;
+      margin-bottom: 12px;
+    }
+    .service-name {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .service-desc {
+      font-size: 0.84rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+    .services-right {
+      position: sticky;
+      top: 120px;
+    }
+    #services-canvas {
+      width: 100%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(0,212,232,0.15);
+    }
+
+    /* ===== ABOUT ===== */
+    #about {
+      background: var(--black);
+      background-image:
+        linear-gradient(rgba(0,212,232,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,232,0.02) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-canvas-wrap {
+      position: relative;
+    }
+    #about-canvas {
+      width: 100%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(0,212,232,0.12);
+    }
+    .about-canvas-glow {
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(ellipse at center, rgba(0,212,232,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .about-text {}
+    .about-text p {
+      font-size: 1rem;
+      color: var(--gray-light);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 36px;
+    }
+    .pill {
+      background: rgba(0,212,232,0.08);
+      border: 1px solid rgba(0,212,232,0.25);
+      color: var(--cyan);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .pill:hover {
+      background: rgba(0,212,232,0.15);
+      box-shadow: 0 0 16px var(--cyan-glow);
+    }
+
+    /* ===== PORTFOLIO ===== */
+    #portfolio {
+      background: #F5F5F0;
+      padding: 100px 60px;
+    }
+    #portfolio .section-label { color: var(--dark); opacity: 0.5; }
+    #portfolio .section-heading { color: var(--dark); }
+    #portfolio .section-heading .accent {
+      background: linear-gradient(135deg, #0099aa, #00D4E8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .portfolio-filters {
+      display: flex;
+      gap: 10px;
+      margin: 40px 0 50px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      border: 1.5px solid #CCCCCC;
+      background: transparent;
+      color: #555;
+      transition: all 0.2s;
+      cursor: none;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: var(--black);
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .portfolio-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: none;
+    }
+    .portfolio-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+    .portfolio-item:hover .portfolio-bg { transform: scale(1.05); }
+    .portfolio-item:nth-child(1) .portfolio-bg { background: linear-gradient(135deg, #0D0D0D 0%, #003840 40%, #00D4E8 100%); }
+    .portfolio-item:nth-child(2) .portfolio-bg { background: linear-gradient(225deg, #1A1A1A 0%, #1A1A40 50%, #2244AA 100%); }
+    .portfolio-item:nth-child(3) .portfolio-bg { background: linear-gradient(135deg, #0D0D0D 0%, #2A1A00 60%, #AA6600 100%); }
+    .portfolio-item:nth-child(4) .portfolio-bg { background: linear-gradient(315deg, #111 0%, #002A2A 50%, #00A8B8 100%); }
+    .portfolio-item:nth-child(5) .portfolio-bg { background: linear-gradient(45deg, #0D0D0D 0%, #1A0A20 60%, #7744AA 100%); }
+    .portfolio-item:nth-child(6) .portfolio-bg { background: linear-gradient(135deg, #0A1A0D 0%, #003A20 50%, #00AA55 100%); }
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13,13,13,0.92);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+    .portfolio-item:hover .portfolio-overlay { transform: translateY(0); }
+    .portfolio-cat {
+      font-family: 'Courier New', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .portfolio-name {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .portfolio-arrow {
+      width: 40px; height: 40px;
+      border: 1px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      font-size: 1.2rem;
+      transition: background 0.2s;
+    }
+    .portfolio-arrow:hover { background: var(--cyan); color: var(--black); }
+    /* Label overlay always visible */
+    .portfolio-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px 24px;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .portfolio-label-name {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    /* ===== NUMBERS ===== */
+    #numbers {
+      background: #111111;
+      border-top: 1px solid rgba(0,212,232,0.1);
+      border-bottom: 1px solid rgba(0,212,232,0.1);
+      padding: 80px 60px;
+    }
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .number-item {
+      text-align: center;
+      padding: 48px 20px;
+      border: 1px solid rgba(0,212,232,0.06);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .number-item:hover { border-color: rgba(0,212,232,0.25); }
+    .number-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .number-item:hover::before { opacity: 1; }
+    .number-val {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .number-label {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ===== PROCESS ===== */
+    #process {
+      background: var(--dark);
+      background-image:
+        linear-gradient(rgba(0,212,232,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,232,0.025) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .process-steps {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      margin-top: 60px;
+      position: relative;
+    }
+    .process-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(50% + 28px);
+      right: calc(-50% + 28px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), rgba(0,212,232,0.2));
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      border: 2px solid var(--cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--cyan);
+      margin-bottom: 20px;
+      background: var(--dark);
+      position: relative;
+      z-index: 1;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .process-step:hover .step-num {
+      background: var(--cyan);
+      color: var(--black);
+      box-shadow: 0 0 24px var(--cyan-glow);
+    }
+    .step-name {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.6;
+      padding: 0 10px;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials {
+      background: var(--black);
+      padding: 100px 0;
+      overflow: hidden;
+    }
+    .testimonials-header {
+      text-align: center;
+      padding: 0 60px;
+      margin-bottom: 60px;
+    }
+    .testimonials-track-wrap {
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .testimonials-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: scrollLeft 30s linear infinite;
+    }
+    .testimonials-track.reverse {
+      animation: scrollRight 34s linear infinite;
+    }
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes scrollRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .testi-card {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 32px;
+      width: 360px;
+      flex-shrink: 0;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+    .testi-card:hover { border-color: rgba(0,212,232,0.2); }
+    .testi-quote {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      color: var(--cyan);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .testi-text {
+      font-size: 0.9rem;
+      color: var(--gray-light);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,212,232,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--cyan);
+      background: rgba(0,212,232,0.08);
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .testi-role {
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+
+    /* ===== CTA SECTION ===== */
+    #cta {
+      position: relative;
+      padding: 0;
+      height: 400px;
+      overflow: hidden;
+    }
+    #cta-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .cta-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 2;
+      background: rgba(13,13,13,0.6);
+      padding: 40px 20px;
+    }
+    .cta-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 28px;
+      line-height: 1.1;
+    }
+    .cta-heading span {
+      color: var(--cyan);
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      background: var(--dark);
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+    }
+    .contact-info {}
+    .contact-info h3 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .contact-info p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 20px; }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .contact-icon {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(0,212,232,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--cyan);
+      font-size: 1rem;
+    }
+    .contact-detail-text {
+      font-size: 0.88rem;
+      color: var(--gray-light);
+      line-height: 1.6;
+    }
+    .contact-detail-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+    .contact-form {}
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .form-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .form-input, .form-textarea, .form-select {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      width: 100%;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0,212,232,0.1);
+    }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-select option { background: var(--dark); }
+    .btn-submit {
+      width: 100%;
+      background: var(--cyan);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 18px;
+      border: none;
+      cursor: none;
+      transition: all 0.25s;
+      margin-top: 6px;
+    }
+    .btn-submit:hover {
+      background: #00F5FF;
+      box-shadow: 0 0 32px var(--cyan-glow);
+      transform: translateY(-1px);
+    }
+
+    /* ===== FOOTER ===== */
+    #footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 70px 60px 36px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+    .footer-brand {}
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .footer-logo .bracket { color: var(--cyan); }
+    .footer-tagline {
+      font-size: 0.82rem;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 260px;
+    }
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: var(--gray);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--cyan); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--gray);
+      opacity: 0.5;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 14px;
+    }
+    .social-icon {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--gray);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .social-icon:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+
+    /* ===== HIDDEN PORTFOLIO ITEMS ===== */
+    .portfolio-item[data-category].hidden {
+      display: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .services-inner { grid-template-columns: 1fr; }
+      .services-right { position: static; }
+      #services-canvas { max-width: 400px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 900px) {
+      section { padding: 70px 30px; }
+      #nav { padding: 16px 30px; }
+      #nav.scrolled { padding: 12px 30px; }
+      .nav-links, .nav-phone { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { flex-direction: column; gap: 30px; }
+      .process-step:not(:last-child)::after { display: none; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      #portfolio { padding: 70px 30px; }
+      #numbers { padding: 60px 30px; }
+    }
+
+    @media (max-width: 600px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .about-pills { gap: 8px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">MUKTTHA <span class="bracket">[I]</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-phone">+91 40 2345 6789</span>
+      <a href="#contact" class="btn-quote">Get Quote</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#portfolio" class="mobile-link">Work</a>
+    <a href="#process" class="mobile-link">Process</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="#contact" class="btn-primary mobile-link" style="margin-top:20px;">Get Quote</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-overlay">
+      <div class="hero-badge">[ ARCHITECTURE &amp; INTERIOR DESIGN ]</div>
+      <h1 class="hero-h1">
+        <span class="line-normal">BUILT</span>
+        <span class="line-em">*DIFFERENT.*</span>
+        <span class="line-normal">BY DESIGN.</span>
+      </h1>
+      <p class="hero-para">Since 2012, Mukttha Interiors has defined the standard for construction and interior design in South India. We build meticulously. We finish beautifully.</p>
+      <div class="hero-ctas">
+        <a href="#portfolio" class="btn-primary">View Our Work</a>
+        <a href="#contact" class="btn-outline">Get a Quote</a>
+      </div>
+    </div>
+    <div class="hero-arrow">
+      <div class="hero-arrow-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div id="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">ARCHITECTURE</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">INTERIOR DESIGN</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">CONSTRUCTION</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">RESIDENTIAL</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">COMMERCIAL</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">HOSPITALITY</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">RENOVATION</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">ARCHITECTURE</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">INTERIOR DESIGN</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">CONSTRUCTION</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">RESIDENTIAL</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">COMMERCIAL</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">HOSPITALITY</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">RENOVATION</span>
+      <span class="ticker-item">•</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-inner">
+      <div class="services-left">
+        <span class="section-label reveal">[ 01 / SERVICES ]</span>
+        <h2 class="section-heading reveal">What We <span class="accent">Build.</span></h2>
+        <p class="reveal" style="max-width:480px;margin-bottom:0;">From raw concept to refined completion — every discipline, fully in-house. No handoffs. No excuses.</p>
+        <div class="services-grid">
+          <div class="service-card reveal" style="transition-delay:0.05s">
+            <div class="service-num">01</div>
+            <div class="service-name">Residential Design</div>
+            <div class="service-desc">Full-home interiors — from villas to apartments. Designed around how you live, not how we think.</div>
+          </div>
+          <div class="service-card reveal" style="transition-delay:0.1s">
+            <div class="service-num">02</div>
+            <div class="service-name">Commercial Spaces</div>
+            <div class="service-desc">Offices, showrooms, retail — environments that perform as hard as your team does.</div>
+          </div>
+          <div class="service-card reveal" style="transition-delay:0.15s">
+            <div class="service-num">03</div>
+            <div class="service-name">Hospitality & Hotels</div>
+            <div class="service-desc">Hotels, restaurants, resorts — spaces that guests remember and return to.</div>
+          </div>
+          <div class="service-card reveal" style="transition-delay:0.2s">
+            <div class="service-num">04</div>
+            <div class="service-name">Architecture & Planning</div>
+            <div class="service-desc">From site analysis to structural drawings — thoughtful architecture from the ground up.</div>
+          </div>
+          <div class="service-card reveal" style="transition-delay:0.25s">
+            <div class="service-num">05</div>
+            <div class="service-name">Construction & Build</div>
+            <div class="service-desc">End-to-end construction management. Quality materials, honest timelines, zero compromise.</div>
+          </div>
+          <div class="service-card reveal" style="transition-delay:0.3s">
+            <div class="service-num">06</div>
+            <div class="service-name">Renovation & Retrofit</div>
+            <div class="service-desc">Breathing new life into existing spaces without losing their soul. Smart, surgical interventions.</div>
+          </div>
+        </div>
+      </div>
+      <div class="services-right reveal">
+        <canvas id="services-canvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-canvas-wrap reveal">
+        <canvas id="about-canvas"></canvas>
+        <div class="about-canvas-glow"></div>
+      </div>
+      <div class="about-text">
+        <span class="section-label reveal">[ 02 / ABOUT ]</span>
+        <h2 class="section-heading reveal">Built Different.<br><span class="accent">By Design.</span></h2>
+        <p class="reveal">Mukttha Interiors was founded in 2012 with one belief: that great design is never accidental. It is the product of obsession, craft, and the audacity to think beyond convention.</p>
+        <p class="reveal">Based in Hyderabad, we operate across South India — from contemporary residences in Jubilee Hills to flagship commercial spaces in Bengaluru and luxury resorts on the Konkan coast.</p>
+        <p class="reveal">With a team of 50+ designers, architects, engineers and artisans, we don't just imagine spaces — we build them, manage them, and deliver them without compromise.</p>
+        <div class="about-pills reveal">
+          <span class="pill">380+ Projects</span>
+          <span class="pill">50+ Experts</span>
+          <span class="pill">12 Years</span>
+          <span class="pill">South India</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <span class="section-label reveal">[ 03 / PORTFOLIO ]</span>
+    <h2 class="section-heading reveal">Our Best <span class="accent">Work.</span></h2>
+    <div class="portfolio-filters reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="residential">Residential</button>
+      <button class="filter-btn" data-filter="commercial">Commercial</button>
+      <button class="filter-btn" data-filter="hospitality">Hospitality</button>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal" data-category="residential">
+        <div class="portfolio-bg"></div>
+        <div class="portfolio-label">
+          <div class="portfolio-cat">Residential</div>
+          <div class="portfolio-label-name">The Rajan Residence</div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Residential · Jubilee Hills, Hyderabad</div>
+          <div class="portfolio-name">The Rajan Residence</div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="commercial" style="transition-delay:0.05s">
+        <div class="portfolio-bg"></div>
+        <div class="portfolio-label">
+          <div class="portfolio-cat">Commercial</div>
+          <div class="portfolio-label-name">Meridian Office Hub</div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Commercial · HITEC City, Hyderabad</div>
+          <div class="portfolio-name">Meridian Office Hub</div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="hospitality" style="transition-delay:0.1s">
+        <div class="portfolio-bg"></div>
+        <div class="portfolio-label">
+          <div class="portfolio-cat">Hospitality</div>
+          <div class="portfolio-label-name">Aria Boutique Hotel</div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Hospitality · Banjara Hills</div>
+          <div class="portfolio-name">Aria Boutique Hotel</div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="residential" style="transition-delay:0.15s">
+        <div class="portfolio-bg"></div>
+        <div class="portfolio-label">
+          <div class="portfolio-cat">Residential</div>
+          <div class="portfolio-label-name">The Sharma Kitchen</div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Residential · Gachibowli</div>
+          <div class="portfolio-name">The Sharma Kitchen</div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="commercial" style="transition-delay:0.2s">
+        <div class="portfolio-bg"></div>
+        <div class="portfolio-label">
+          <div class="portfolio-cat">Commercial</div>
+          <div class="portfolio-label-name">Heritage Loft Revival</div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Commercial · Secunderabad</div>
+          <div class="portfolio-name">Heritage Loft Revival</div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="residential" style="transition-delay:0.25s">
+        <div class="portfolio-bg"></div>
+        <div class="portfolio-label">
+          <div class="portfolio-cat">Residential</div>
+          <div class="portfolio-label-name">Lakefront Penthouse</div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Residential · Hussain Sagar</div>
+          <div class="portfolio-name">Lakefront Penthouse</div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section id="numbers">
+    <div class="numbers-grid">
+      <div class="number-item reveal">
+        <span class="number-val" data-target="380" data-suffix="+">0</span>
+        <span class="number-label">Projects Delivered</span>
+      </div>
+      <div class="number-item reveal" style="transition-delay:0.1s">
+        <span class="number-val" data-target="12" data-suffix="">0</span>
+        <span class="number-label">Years of Excellence</span>
+      </div>
+      <div class="number-item reveal" style="transition-delay:0.2s">
+        <span class="number-val" data-target="500" data-suffix="+">0</span>
+        <span class="number-label">Happy Clients</span>
+      </div>
+      <div class="number-item reveal" style="transition-delay:0.3s">
+        <span class="number-val" data-target="50" data-suffix="+">0</span>
+        <span class="number-label">Design Experts</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div style="text-align:center;margin-bottom:0;">
+      <span class="section-label reveal" style="display:block;text-align:center;">[ 04 / PROCESS ]</span>
+      <h2 class="section-heading reveal" style="text-align:center;">How We <span class="accent">Work.</span></h2>
+    </div>
+    <div class="process-steps" style="margin-top:70px;">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-name">Discovery</div>
+        <div class="step-desc">We listen first. Deep dive into your vision, lifestyle, constraints and aspirations.</div>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.1s">
+        <div class="step-num">02</div>
+        <div class="step-name">Design</div>
+        <div class="step-desc">Concept development, 3D visualization, material curation — every detail finalized before build.</div>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.2s">
+        <div class="step-num">03</div>
+        <div class="step-name">Engineering</div>
+        <div class="step-desc">Structural plans, MEP coordination, compliance checks — precision engineering from our in-house team.</div>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.3s">
+        <div class="step-num">04</div>
+        <div class="step-name">Execution</div>
+        <div class="step-desc">Site-managed construction with weekly client updates, no surprises, no shortcuts.</div>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.4s">
+        <div class="step-num">05</div>
+        <div class="step-name">Delivery</div>
+        <div class="step-desc">Punch-listed, snag-free handover with a full aftercare warranty and post-completion support.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="testimonials-header">
+      <span class="section-label reveal" style="display:block;text-align:center;">[ 05 / TESTIMONIALS ]</span>
+      <h2 class="section-heading reveal" style="text-align:center;">Client <span class="accent">Voices.</span></h2>
+    </div>
+    <div class="testimonials-track-wrap">
+      <div class="testimonials-track" id="track1">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Mukttha didn't just design our home — they understood it. Every room tells a story we'd only vaguely imagined. The attention to detail is extraordinary.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">SR</div>
+            <div>
+              <div class="testi-name">Suresh Rajan</div>
+              <div class="testi-role">Villa Owner, Jubilee Hills</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Our office redesign was completed ahead of schedule and under budget. The team was professional throughout. Productivity has genuinely improved.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">PR</div>
+            <div>
+              <div class="testi-name">Priya Reddy</div>
+              <div class="testi-role">CEO, Meridian Technologies</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">The Aria Hotel project required an impossibly tight timeline. Mukttha pulled it off without compromising on an inch of quality. Guests are in love.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">AK</div>
+            <div>
+              <div class="testi-name">Arjun Kapoor</div>
+              <div class="testi-role">Director, Aria Hospitality Group</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">They transformed a century-old building into something modern yet deeply respectful of its heritage. A genuine tour de force of design thinking.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">MN</div>
+            <div>
+              <div class="testi-name">Meera Nair</div>
+              <div class="testi-role">Heritage Property Owner, Secunderabad</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Mukttha's team was with us every step of the way. Real-time updates, transparent costs, and an end result that left us completely speechless.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">VS</div>
+            <div>
+              <div class="testi-name">Vikram Sharma</div>
+              <div class="testi-role">Homeowner, Gachibowli</div>
+            </div>
+          </div>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Mukttha didn't just design our home — they understood it. Every room tells a story we'd only vaguely imagined. The attention to detail is extraordinary.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">SR</div>
+            <div>
+              <div class="testi-name">Suresh Rajan</div>
+              <div class="testi-role">Villa Owner, Jubilee Hills</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Our office redesign was completed ahead of schedule and under budget. The team was professional throughout. Productivity has genuinely improved.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">PR</div>
+            <div>
+              <div class="testi-name">Priya Reddy</div>
+              <div class="testi-role">CEO, Meridian Technologies</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">The Aria Hotel project required an impossibly tight timeline. Mukttha pulled it off without compromising on an inch of quality. Guests are in love.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">AK</div>
+            <div>
+              <div class="testi-name">Arjun Kapoor</div>
+              <div class="testi-role">Director, Aria Hospitality Group</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">They transformed a century-old building into something modern yet deeply respectful of its heritage. A genuine tour de force of design thinking.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">MN</div>
+            <div>
+              <div class="testi-name">Meera Nair</div>
+              <div class="testi-role">Heritage Property Owner, Secunderabad</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Mukttha's team was with us every step of the way. Real-time updates, transparent costs, and an end result that left us completely speechless.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">VS</div>
+            <div>
+              <div class="testi-name">Vikram Sharma</div>
+              <div class="testi-role">Homeowner, Gachibowli</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonials-track-wrap" style="margin-top:20px;">
+      <div class="testimonials-track reverse" id="track2">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Working with Mukttha was seamless. They brought a level of craft and precision I've rarely seen in any field. The penthouse is beyond anything we imagined.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">RL</div>
+            <div>
+              <div class="testi-name">Rohan Lal</div>
+              <div class="testi-role">Penthouse Owner, Hussain Sagar</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">The design language they created for our restaurant brand is distinctive and ownable. Three locations in, the concept still feels fresh and intentional.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">SC</div>
+            <div>
+              <div class="testi-name">Sanya Chopra</div>
+              <div class="testi-role">Restaurateur, F&amp;B Chain Owner</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">We've worked with many design firms across the country. Mukttha stands apart in their rigour, their communication and — above all — the final result.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">DM</div>
+            <div>
+              <div class="testi-name">Deepak Menon</div>
+              <div class="testi-role">Developer, South India Projects</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">They listened more than they spoke — and when they showed us the concept, it was exactly what we'd been trying to articulate for months. Remarkable.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">NR</div>
+            <div>
+              <div class="testi-name">Nisha Rao</div>
+              <div class="testi-role">Homeowner, Banjara Hills</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">From foundation to furnishing, Mukttha managed everything. One point of contact, zero headaches. That level of accountability is incredibly rare.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">KP</div>
+            <div>
+              <div class="testi-name">Kiran Patel</div>
+              <div class="testi-role">Business Owner, Hyderabad</div>
+            </div>
+          </div>
+        </div>
+        <!-- Duplicate -->
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Working with Mukttha was seamless. They brought a level of craft and precision I've rarely seen in any field. The penthouse is beyond anything we imagined.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">RL</div>
+            <div>
+              <div class="testi-name">Rohan Lal</div>
+              <div class="testi-role">Penthouse Owner, Hussain Sagar</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">The design language they created for our restaurant brand is distinctive and ownable. Three locations in, the concept still feels fresh and intentional.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">SC</div>
+            <div>
+              <div class="testi-name">Sanya Chopra</div>
+              <div class="testi-role">Restaurateur, F&amp;B Chain Owner</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">We've worked with many design firms across the country. Mukttha stands apart in their rigour, their communication and — above all — the final result.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">DM</div>
+            <div>
+              <div class="testi-name">Deepak Menon</div>
+              <div class="testi-role">Developer, South India Projects</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">They listened more than they spoke — and when they showed us the concept, it was exactly what we'd been trying to articulate for months. Remarkable.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">NR</div>
+            <div>
+              <div class="testi-name">Nisha Rao</div>
+              <div class="testi-role">Homeowner, Banjara Hills</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">From foundation to furnishing, Mukttha managed everything. One point of contact, zero headaches. That level of accountability is incredibly rare.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">KP</div>
+            <div>
+              <div class="testi-name">Kiran Patel</div>
+              <div class="testi-role">Business Owner, Hyderabad</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <canvas id="cta-canvas"></canvas>
+    <div class="cta-overlay">
+      <h2 class="cta-heading reveal">Start Your Project <span>Today.</span></h2>
+      <a href="#contact" class="btn-primary reveal" style="transition-delay:0.15s;">Get a Free Consultation</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <span class="section-label reveal">[ 06 / CONTACT ]</span>
+        <h3 class="reveal">Let's Build<br><span style="color:var(--cyan)">Something Remarkable.</span></h3>
+        <p class="reveal">Tell us about your project. Whether it's a home, a workspace, or a hospitality concept — we'd love to hear it.</p>
+        <div class="contact-details">
+          <div class="contact-detail reveal">
+            <div class="contact-icon">&#9679;</div>
+            <div>
+              <div class="contact-detail-label">Visit Us</div>
+              <div class="contact-detail-text">12th Floor, One Indiabulls,<br>Gachibowli, Hyderabad — 500032</div>
+            </div>
+          </div>
+          <div class="contact-detail reveal">
+            <div class="contact-icon">&#9650;</div>
+            <div>
+              <div class="contact-detail-label">Call Us</div>
+              <div class="contact-detail-text">+91 40 2345 6789<br>+91 98490 12345</div>
+            </div>
+          </div>
+          <div class="contact-detail reveal">
+            <div class="contact-icon">&#9670;</div>
+            <div>
+              <div class="contact-detail-label">Email Us</div>
+              <div class="contact-detail-text">hello@mukttha.in<br>projects@mukttha.in</div>
+            </div>
+          </div>
+          <div class="contact-detail reveal">
+            <div class="contact-icon">&#9711;</div>
+            <div>
+              <div class="contact-detail-label">Studio Hours</div>
+              <div class="contact-detail-text">Mon – Sat: 9:30 AM – 7:00 PM<br>Sunday: By Appointment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <form id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-input" placeholder="Arjun" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" placeholder="Mehta" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" placeholder="arjun@company.in" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input type="tel" class="form-input" placeholder="+91 98490 XXXXX" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Project Type</label>
+            <select class="form-select">
+              <option value="">Select a category</option>
+              <option>Residential Interior Design</option>
+              <option>Commercial Space Design</option>
+              <option>Hospitality / Hotel Design</option>
+              <option>Architecture & Planning</option>
+              <option>Full Construction</option>
+              <option>Renovation & Retrofit</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget Range</label>
+            <select class="form-select">
+              <option value="">Select a range</option>
+              <option>Under ₹25 Lakhs</option>
+              <option>₹25L – ₹75L</option>
+              <option>₹75L – ₹2 Crores</option>
+              <option>₹2Cr – ₹5Cr</option>
+              <option>Above ₹5 Crores</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tell Us About Your Project</label>
+            <textarea class="form-textarea" placeholder="Describe your vision, space, timeline and any specific requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Project Brief →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">MUKTTHA <span class="bracket">[I]</span></div>
+        <p class="footer-tagline">Architecture & Interior Design since 2012. Hyderabad, South India. Built different. By design.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Residential Design</a></li>
+          <li><a href="#services">Commercial Spaces</a></li>
+          <li><a href="#services">Hospitality</a></li>
+          <li><a href="#services">Architecture</a></li>
+          <li><a href="#services">Construction</a></li>
+          <li><a href="#services">Renovation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Mukttha</a></li>
+          <li><a href="#portfolio">Our Portfolio</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#contact">Careers</a></li>
+          <li><a href="#contact">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+914023456789">+91 40 2345 6789</a></li>
+          <li><a href="mailto:hello@mukttha.in">hello@mukttha.in</a></li>
+          <li><a href="#contact">Hyderabad Studio</a></li>
+          <li><a href="#contact">Bengaluru Office</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 Mukttha Interiors Pvt. Ltd. All rights reserved.</span>
+      <div class="footer-socials">
+        <a href="#" class="social-icon">Ig</a>
+        <a href="#" class="social-icon">Li</a>
+        <a href="#" class="social-icon">Pt</a>
+        <a href="#" class="social-icon">Yt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // ===== CURSOR =====
+    const dot = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = mouseX + 'px';
+      dot.style.top = mouseY + 'px';
+    });
+
+    function animateCursor() {
+      ringX += (mouseX - ringX) * 0.12;
+      ringY += (mouseY - ringY) * 0.12;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    const hoverEls = document.querySelectorAll('a, button, .service-card, .portfolio-item, .filter-btn, .pill');
+    hoverEls.forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+    // ===== NAV SCROLL =====
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ===== HAMBURGER =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // ===== SCROLL REVEAL =====
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // ===== COUNTER ANIMATION =====
+    const counters = document.querySelectorAll('.number-val[data-target]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.animated) {
+          entry.target.dataset.animated = 'true';
+          const target = parseInt(entry.target.dataset.target);
+          const suffix = entry.target.dataset.suffix || '';
+          let start = 0;
+          const duration = 1800;
+          const startTime = performance.now();
+          function update(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * target);
+            entry.target.textContent = current + suffix;
+            if (progress < 1) requestAnimationFrame(update);
+          }
+          requestAnimationFrame(update);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    // ===== PORTFOLIO FILTER =====
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        portfolioItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = 'block';
+            setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 10);
+          } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.96)';
+            setTimeout(() => { item.style.display = 'none'; }, 300);
+          }
+        });
+      });
+    });
+
+    // ===== CONTACT FORM =====
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.textContent = 'Message Sent! We\'ll be in touch.';
+      btn.style.background = '#00AA55';
+      setTimeout(() => {
+        btn.textContent = 'Send Project Brief →';
+        btn.style.background = '';
+      }, 4000);
+    });
+
+    // ===== THREE.JS: HERO CANVAS =====
+    (function initHero() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setClearColor(0x0D0D0D, 1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth / canvas.clientHeight, 0.1, 200);
+      camera.position.set(0, 3, 12);
+      camera.lookAt(0, 1, 0);
+
+      // Lighting
+      scene.add(new THREE.AmbientLight(0xffffff, 0.1));
+      const ptLight1 = new THREE.PointLight(0x00D4E8, 2.0, 50);
+      ptLight1.position.set(5, 5, 5);
+      scene.add(ptLight1);
+      const ptLight2 = new THREE.PointLight(0x00D4E8, 1.0, 50);
+      ptLight2.position.set(-5, 0, -5);
+      scene.add(ptLight2);
+
+      const cyanMat = (opacity = 0.8) => new THREE.LineBasicMaterial({
+        color: 0x00D4E8, transparent: true, opacity, linewidth: 1
+      });
+
+      function makeEdgeBox(w, h, d, x, y, z, opacity = 0.8) {
+        const geo = new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d));
+        const line = new THREE.LineSegments(geo, cyanMat(opacity));
+        line.position.set(x, y, z);
+        return line;
+      }
+
+      // Grid floor
+      const grid = new THREE.GridHelper(40, 40, 0x00D4E8, 0x1A2A2A);
+      grid.position.y = -3;
+      scene.add(grid);
+
+      // Main building
+      const building = new THREE.Group();
+      building.add(makeEdgeBox(6, 8, 4, 0, 1, 0, 0.8));       // main body
+      building.add(makeEdgeBox(2.5, 5, 3, -4, -0.5, 0, 0.5));  // side wing
+      building.add(makeEdgeBox(3, 2, 2, 0, 5, 0, 0.4));         // top box
+
+      // Windows on main building face
+      const windowPositions = [
+        [-1.5, 2.5, 2.1], [0, 2.5, 2.1], [1.5, 2.5, 2.1],
+        [-1.5, 0.5, 2.1], [0, 0.5, 2.1], [1.5, 0.5, 2.1],
+        [-1.5, -1.5, 2.1], [0, -1.5, 2.1], [1.5, -1.5, 2.1]
+      ];
+      windowPositions.forEach(([x, y, z]) => {
+        building.add(makeEdgeBox(0.8, 1.2, 0.1, x, y, z, 0.3));
+      });
+      scene.add(building);
+
+      // Floating shapes
+      const floaters = new THREE.Group();
+      const floaterData = [
+        { w:1.5, h:0.15, d:1.5, x:5, y:0, z:2 },
+        { w:0.3, h:3, d:0.3, x:4, y:-1.5, z:2 },
+        { w:2, h:0.1, d:2, x:-6, y:2, z:1 },
+        { w:0.3, h:2, d:0.3, x:-6, y:1, z:1 },
+        { w:1, h:0.1, d:1, x:3, y:4, z:-2 },
+        { w:0.2, h:4, d:0.2, x:-3, y:-1, z:-3 }
+      ];
+      floaterData.forEach(({ w, h, d, x, y, z }) => {
+        floaters.add(makeEdgeBox(w, h, d, x, y, z, 0.25));
+      });
+      scene.add(floaters);
+
+      // Particle grid
+      const particleCount = 2000;
+      const pGeo = new THREE.BufferGeometry();
+      const pPos = new Float32Array(particleCount * 3);
+      const gridSide = Math.ceil(Math.cbrt(particleCount));
+      for (let i = 0; i < particleCount; i++) {
+        const ix = i % gridSide;
+        const iy = Math.floor(i / gridSide) % gridSide;
+        const iz = Math.floor(i / (gridSide * gridSide));
+        pPos[i * 3]     = (ix / gridSide - 0.5) * 24;
+        pPos[i * 3 + 1] = (iy / gridSide - 0.5) * 16;
+        pPos[i * 3 + 2] = (iz / gridSide - 0.5) * 20;
+      }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const pMat = new THREE.PointsMaterial({ color: 0x00D4E8, size: 0.04, transparent: true, opacity: 0.3 });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      // Scan line
+      const scanGeo = new THREE.PlaneGeometry(50, 0.05);
+      const scanMat = new THREE.MeshBasicMaterial({ color: 0x00D4E8, transparent: true, opacity: 0.6, side: THREE.DoubleSide });
+      const scanLine = new THREE.Mesh(scanGeo, scanMat);
+      scanLine.rotation.x = Math.PI / 2;
+      scene.add(scanLine);
+
+      let frameId;
+      function animate() {
+        frameId = requestAnimationFrame(animate);
+        const t = performance.now() * 0.001;
+
+        // Camera orbit
+        camera.position.x = Math.sin(t * 0.18) * 3;
+        camera.lookAt(0, 1, 0);
+
+        // Particles rotate
+        particles.rotation.y = t * 0.04;
+        particles.rotation.x = Math.sin(t * 0.03) * 0.1;
+
+        // Scan line oscillation
+        scanLine.position.y = Math.sin(t * 0.5) * 6 + 1;
+
+        // Floaters drift
+        floaters.children.forEach((child, i) => {
+          child.position.y += Math.sin(t * 0.6 + i * 1.3) * 0.002;
+        });
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      function onResize() {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      window.addEventListener('resize', onResize);
+    })();
+
+    // ===== THREE.JS: SERVICES CANVAS =====
+    (function initServices() {
+      const canvas = document.getElementById('services-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+      camera.position.set(0, 0, 6);
+
+      const cyanLine = new THREE.LineBasicMaterial({ color: 0x00D4E8, transparent: true, opacity: 0.8 });
+
+      function edgeBox(w, h, d) {
+        return new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d)), cyanLine.clone());
+      }
+
+      const group = new THREE.Group();
+      // Main cube
+      const main = edgeBox(2, 2, 2);
+      group.add(main);
+      // Inner cube
+      const inner = edgeBox(1, 1, 1);
+      inner.material.opacity = 0.3;
+      group.add(inner);
+      // Connecting lines between corners
+      const connGeo = new THREE.BufferGeometry();
+      const connPositions = [];
+      for (let i = 0; i < 8; i++) {
+        const ox = ((i & 1) ? 1 : -1);
+        const oy = ((i & 2) ? 1 : -1);
+        const oz = ((i & 4) ? 1 : -1);
+        connPositions.push(ox, oy, oz, ox * 0.5, oy * 0.5, oz * 0.5);
+      }
+      connGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(connPositions), 3));
+      const connLine = new THREE.LineSegments(connGeo, new THREE.LineBasicMaterial({ color: 0x00D4E8, transparent: true, opacity: 0.2 }));
+      group.add(connLine);
+
+      // Architectural lines
+      for (let i = 0; i < 4; i++) {
+        const angle = (i / 4) * Math.PI * 2;
+        const bar = edgeBox(0.1, 0.1, 3.5);
+        bar.position.set(Math.cos(angle) * 1.8, Math.sin(angle) * 1.8, 0);
+        bar.material.opacity = 0.15;
+        group.add(bar);
+      }
+
+      scene.add(group);
+      scene.add(new THREE.AmbientLight(0x00D4E8, 0.5));
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = performance.now() * 0.001;
+        group.rotation.x = t * 0.25;
+        group.rotation.y = t * 0.35;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        const w = canvas.clientWidth;
+        renderer.setSize(w, w);
+      });
+    })();
+
+    // ===== THREE.JS: ABOUT CANVAS =====
+    (function initAbout() {
+      const canvas = document.getElementById('about-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+      camera.position.set(0, 2, 8);
+      camera.lookAt(0, 0, 0);
+
+      scene.add(new THREE.AmbientLight(0x00D4E8, 0.3));
+      const ptLight = new THREE.PointLight(0x00D4E8, 1.5, 30);
+      ptLight.position.set(3, 3, 3);
+      scene.add(ptLight);
+
+      const matCyan = (op = 0.7) => new THREE.LineBasicMaterial({ color: 0x00D4E8, transparent: true, opacity: op });
+
+      function edgeBox(w, h, d, mat) {
+        return new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d)), mat);
+      }
+
+      const structure = new THREE.Group();
+
+      // Building pieces
+      const body = edgeBox(3, 5, 2, matCyan(0.9));
+      body.position.set(0, 0, 0);
+      structure.add(body);
+
+      const wing = edgeBox(1.2, 3, 1.5, matCyan(0.5));
+      wing.position.set(-2.1, -1, 0);
+      structure.add(wing);
+
+      const top = edgeBox(1.5, 1, 1, matCyan(0.4));
+      top.position.set(0, 3, 0);
+      structure.add(top);
+
+      // Windows
+      [[-0.8, 1, 1.1], [0.8, 1, 1.1], [-0.8, -0.5, 1.1], [0.8, -0.5, 1.1]].forEach(([x, y, z]) => {
+        const w = edgeBox(0.5, 0.7, 0.05, matCyan(0.2));
+        w.position.set(x, y, z);
+        structure.add(w);
+      });
+
+      // Grid
+      const grid = new THREE.GridHelper(16, 16, 0x00D4E8, 0x1A2A2A);
+      grid.position.y = -3;
+      scene.add(grid);
+
+      scene.add(structure);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = performance.now() * 0.001;
+        structure.rotation.y = Math.sin(t * 0.2) * 0.4 + t * 0.05;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        const w = canvas.clientWidth;
+        renderer.setSize(w, w);
+      });
+    })();
+
+    // ===== THREE.JS: CTA CANVAS =====
+    (function initCta() {
+      const canvas = document.getElementById('cta-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setClearColor(0x0D0D0D, 1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(70, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+      camera.position.z = 4;
+
+      const count = 3000;
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        pos[i * 3]     = (Math.random() - 0.5) * 20;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 10;
+      }
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.PointsMaterial({ color: 0x00D4E8, size: 0.05, transparent: true, opacity: 0.6 });
+      const points = new THREE.Points(geo, mat);
+      scene.add(points);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = performance.now() * 0.001;
+        points.rotation.y = t * 0.05;
+        points.rotation.x = Math.sin(t * 0.03) * 0.1;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+    })();
+
+  })();
+  </script>
+</body>
+</html>
