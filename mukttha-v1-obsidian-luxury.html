@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mukttha Interiors — Luxury Interior Design & Construction | Hyderabad</title>
+  <meta name="description" content="Mukttha Interiors crafts extraordinary living and commercial spaces across South India. 380+ projects, 12+ years of luxury interior design and construction excellence in Hyderabad." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ── RESET & ROOT ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --obsidian:   #07080A;
+      --obsidian-2: #0D0F12;
+      --obsidian-3: #111318;
+      --gold:       #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-dim:   #8A6E30;
+      --cream:      #F0EBE0;
+      --cream-dim:  #A8A090;
+      --border:     rgba(201,168,76,0.18);
+      --glow:       rgba(201,168,76,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--obsidian);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    body.mobile-menu-open { overflow: hidden; }
+
+    /* ── CUSTOM CURSOR ──────────────────────────────────────── */
+    #cursor-dot {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s, background .2s;
+      mix-blend-mode: normal;
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: width .4s cubic-bezier(.25,.46,.45,.94),
+                  height .4s cubic-bezier(.25,.46,.45,.94),
+                  border-color .3s;
+    }
+    body.cursor-hover #cursor-dot { width: 12px; height: 12px; background: var(--gold-light); }
+    body.cursor-hover #cursor-ring { width: 56px; height: 56px; border-color: var(--gold-light); }
+
+    /* ── NAVIGATION ─────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 22px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: padding .4s, background .5s, backdrop-filter .5s;
+    }
+    #nav.scrolled {
+      padding: 14px 60px;
+      background: rgba(7,8,10,0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      color: var(--cream);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .nav-logo .interiors {
+      color: var(--gold);
+      font-weight: 300;
+      letter-spacing: .28em;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--cream-dim);
+      text-decoration: none;
+      font-size: .75rem;
+      font-weight: 400;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color .3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width .35s cubic-bezier(.25,.46,.45,.94);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      cursor: none;
+      transition: background .3s, color .3s, box-shadow .3s, transform .2s;
+      text-decoration: none;
+    }
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--obsidian);
+      box-shadow: 0 0 24px var(--glow);
+      transform: scale(1.03);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: none;
+      padding: 6px;
+      background: none;
+      border: none;
+      z-index: 1001;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--cream);
+      transition: transform .35s, opacity .35s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7,8,10,0.97);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: .1em;
+      transition: color .3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .nav-cta { font-size: 1rem; padding: 14px 32px; margin-top: 16px; }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 900px;
+    }
+    .hero-eyebrow {
+      font-size: .68rem;
+      font-weight: 400;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp .9s .3s forwards;
+    }
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 7vw, 7.2rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -.01em;
+      color: var(--cream);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp .9s .55s forwards;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 300;
+    }
+    .hero-sub {
+      font-size: .88rem;
+      font-weight: 300;
+      color: var(--cream-dim);
+      letter-spacing: .06em;
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp .9s .75s forwards;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+      opacity: 0;
+      animation: fadeUp .9s .95s forwards;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--obsidian);
+      border: none;
+      padding: 14px 36px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .74rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: background .3s, box-shadow .3s, transform .2s;
+    }
+    .btn-gold:hover { background: var(--gold-light); box-shadow: 0 0 32px rgba(201,168,76,.45); transform: scale(1.03); }
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(240,235,224,.35);
+      padding: 14px 36px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .74rem;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color .3s, color .3s, box-shadow .3s, transform .2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: scale(1.03); }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .9s 1.1s forwards;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat .label {
+      font-size: .64rem;
+      font-weight: 400;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-top: 4px;
+    }
+    .hero-stat-sep {
+      width: 1px;
+      height: 40px;
+      background: var(--border);
+      align-self: center;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp .9s 1.4s forwards;
+    }
+    .scroll-indicator span {
+      font-size: .6rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+    .scroll-arrow {
+      width: 24px;
+      height: 24px;
+      border-right: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      transform: rotate(45deg);
+      animation: arrowBounce 1.8s ease-in-out infinite;
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); opacity: .5; }
+      50%       { transform: rotate(45deg) translateY(6px); opacity: 1; }
+    }
+
+    /* ── MARQUEE ────────────────────────────────────────────── */
+    .marquee-section {
+      background: var(--obsidian-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marqueeScroll 40s linear infinite;
+    }
+    .marquee-text {
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0 40px;
+      flex-shrink: 0;
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTIONS COMMON ────────────────────────────────────── */
+    section { padding: 120px 60px; }
+
+    .section-label {
+      font-size: .64rem;
+      font-weight: 400;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.12;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+    .section-heading em { font-style: italic; color: var(--gold); }
+
+    /* Fade-up reveal via IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .75s cubic-bezier(.25,.46,.45,.94), transform .75s cubic-bezier(.25,.46,.45,.94);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+    .reveal-delay-6 { transition-delay: .6s; }
+
+    /* ── ABOUT ──────────────────────────────────────────────── */
+    #about { background: var(--obsidian); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1300px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    #about-canvas {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--border);
+      max-width: 540px;
+    }
+    .about-text p {
+      font-size: .9rem;
+      color: var(--cream-dim);
+      margin-bottom: 18px;
+      line-height: 1.85;
+    }
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+    }
+    .stat-pill {
+      border: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 110px;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .stat-pill:hover { border-color: var(--gold); box-shadow: 0 0 18px var(--glow); }
+    .stat-pill .pill-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-pill .pill-label {
+      font-size: .6rem;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+
+    /* ── SERVICES ───────────────────────────────────────────── */
+    #services { background: var(--obsidian-2); }
+    .services-inner { max-width: 1300px; margin: 0 auto; }
+    .services-header { text-align: center; margin-bottom: 72px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .service-card {
+      padding: 44px 36px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+      transition: border-color .35s, box-shadow .35s, transform .35s;
+      background: var(--obsidian-2);
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .35s;
+    }
+    .service-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 40px rgba(201,168,76,.12), inset 0 0 40px rgba(201,168,76,.04);
+      transform: translateY(-4px);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 300;
+      color: rgba(201,168,76,.18);
+      line-height: 1;
+      margin-bottom: 20px;
+      transition: color .35s;
+    }
+    .service-card:hover .service-num { color: rgba(201,168,76,.38); }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 12px;
+      letter-spacing: .02em;
+    }
+    .service-desc {
+      font-size: .8rem;
+      color: var(--cream-dim);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .service-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      transition: color .3s, gap .3s;
+    }
+    .service-card:hover .service-arrow { color: var(--gold); gap: 14px; }
+    .service-arrow svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+    /* ── PORTFOLIO ──────────────────────────────────────────── */
+    #portfolio { background: var(--obsidian); }
+    .portfolio-inner { max-width: 1300px; margin: 0 auto; }
+    .portfolio-header { text-align: center; margin-bottom: 64px; }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 280px;
+      gap: 16px;
+    }
+    .portfolio-item {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+    .portfolio-item:nth-child(1) { grid-row: span 2; }
+    .portfolio-item:nth-child(4) { grid-row: span 2; }
+
+    .portfolio-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: transform .7s cubic-bezier(.25,.46,.45,.94);
+    }
+    .portfolio-item:hover .portfolio-bg { transform: scale(1.06); }
+
+    /* CSS gradient placeholders with shimmer */
+    .portfolio-item:nth-child(1) .portfolio-bg { background: linear-gradient(135deg, #1a1208 0%, #2d1f0a 40%, #1a140a 100%); }
+    .portfolio-item:nth-child(2) .portfolio-bg { background: linear-gradient(135deg, #0d0e12 0%, #1a1a2a 60%, #0d0e18 100%); }
+    .portfolio-item:nth-child(3) .portfolio-bg { background: linear-gradient(135deg, #12100a 0%, #261e10 50%, #120e08 100%); }
+    .portfolio-item:nth-child(4) .portfolio-bg { background: linear-gradient(135deg, #0a1212 0%, #0f2020 40%, #0a1410 100%); }
+    .portfolio-item:nth-child(5) .portfolio-bg { background: linear-gradient(135deg, #140a10 0%, #22101e 50%, #120a10 100%); }
+    .portfolio-item:nth-child(6) .portfolio-bg { background: linear-gradient(135deg, #0e1210 0%, #1a2218 40%, #0c1008 100%); }
+
+    .portfolio-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 40%, rgba(201,168,76,.06) 50%, transparent 60%);
+      background-size: 200% 100%;
+      animation: shimmer 3.5s linear infinite;
+    }
+    @keyframes shimmer {
+      from { background-position: -100% 0; }
+      to   { background-position: 200% 0; }
+    }
+
+    /* Geometric gold shapes inside portfolio placeholders */
+    .portfolio-geo {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: .22;
+    }
+    .geo-circle {
+      width: 70%;
+      height: 70%;
+      max-width: 180px;
+      max-height: 180px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+    }
+    .geo-square {
+      width: 50%;
+      height: 50%;
+      max-width: 130px;
+      max-height: 130px;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+    }
+    .geo-tri {
+      width: 0; height: 0;
+      border-left: 55px solid transparent;
+      border-right: 55px solid transparent;
+      border-bottom: 95px solid rgba(201,168,76,.5);
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7,8,10,.92) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      opacity: 0;
+      transition: opacity .45s;
+    }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+    .portfolio-cat {
+      font-size: .62rem;
+      font-weight: 400;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .portfolio-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--cream);
+    }
+
+    /* Gold bottom border on hover */
+    .portfolio-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .45s;
+    }
+    .portfolio-item:hover::after { transform: scaleX(1); }
+
+    /* ── STATS COUNTER ──────────────────────────────────────── */
+    #stats {
+      background: var(--obsidian-3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 60px;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      max-width: 1000px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .stat-block {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      padding: 40px 20px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-block:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .stat-label {
+      font-size: .68rem;
+      font-weight: 400;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+
+    /* ── PROCESS ────────────────────────────────────────────── */
+    #process { background: var(--obsidian-2); }
+    .process-inner { max-width: 1100px; margin: 0 auto; }
+    .process-header { text-align: center; margin-bottom: 80px; }
+
+    .process-steps {
+      display: flex;
+      gap: 0;
+      position: relative;
+      align-items: flex-start;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: calc(10% + 16px);
+      right: calc(10% + 16px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), var(--gold), var(--gold-dim), transparent);
+    }
+
+    .process-step {
+      flex: 1;
+      text-align: center;
+      padding: 0 12px;
+      position: relative;
+    }
+    .step-icon {
+      width: 64px;
+      height: 64px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      background: var(--obsidian-2);
+      position: relative;
+      z-index: 1;
+      transition: border-color .35s, box-shadow .35s;
+    }
+    .process-step:hover .step-icon {
+      border-color: var(--gold);
+      box-shadow: 0 0 24px var(--glow);
+    }
+    .step-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.2; }
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 8px;
+      letter-spacing: .12em;
+    }
+    .step-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: .74rem;
+      color: var(--cream-dim);
+      line-height: 1.65;
+    }
+
+    /* ── TESTIMONIALS ───────────────────────────────────────── */
+    #testimonials { background: var(--obsidian); padding: 100px 0; overflow: hidden; }
+    .testimonials-inner { text-align: center; margin-bottom: 56px; }
+    .testimonials-inner .section-heading { padding: 0 60px; }
+
+    .testimonial-track-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow: hidden;
+    }
+    .testimonial-row {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+    }
+    .testimonial-row-1 { animation: testimonialsLeft 22s linear infinite; }
+    .testimonial-row-2 { animation: testimonialsRight 26s linear infinite; }
+
+    @keyframes testimonialsLeft {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes testimonialsRight {
+      from { transform: translateX(-50%); }
+      to   { transform: translateX(0); }
+    }
+
+    .testimonial-card {
+      border: 1px solid var(--border);
+      padding: 28px 32px;
+      min-width: 340px;
+      max-width: 380px;
+      background: var(--obsidian-2);
+      transition: border-color .3s;
+      flex-shrink: 0;
+    }
+    .testimonial-card:hover { border-color: var(--gold-dim); }
+
+    .t-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .t-stars {
+      color: var(--gold);
+      font-size: .85rem;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+    .t-client {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .t-project {
+      font-size: .68rem;
+      color: var(--cream-dim);
+      letter-spacing: .1em;
+    }
+
+    /* ── CONTACT ────────────────────────────────────────────── */
+    #contact { background: var(--obsidian-2); }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 32px;
+    }
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color .3s;
+    }
+    .contact-info-item:hover .contact-icon { border-color: var(--gold); }
+    .contact-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.3; }
+    .contact-info-text .label {
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .contact-info-text .value {
+      font-size: .9rem;
+      color: var(--cream);
+      font-weight: 300;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .form-field label {
+      font-size: .62rem;
+      font-weight: 400;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-size: .82rem;
+      font-weight: 300;
+      padding: 13px 16px;
+      outline: none;
+      transition: border-color .3s, box-shadow .3s;
+      -webkit-appearance: none;
+      appearance: none;
+      resize: none;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(201,168,76,.2);
+    }
+    .form-field select option { background: var(--obsidian-3); color: var(--cream); }
+    .form-field textarea { min-height: 130px; }
+
+    .form-submit {
+      background: var(--gold);
+      color: var(--obsidian);
+      border: none;
+      padding: 16px 40px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      cursor: none;
+      margin-top: 8px;
+      align-self: flex-start;
+      transition: background .3s, box-shadow .3s, transform .2s;
+    }
+    .form-submit:hover {
+      background: var(--gold-light);
+      box-shadow: 0 0 32px rgba(201,168,76,.4);
+      transform: scale(1.03);
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--obsidian);
+      border-top: 1px solid var(--border);
+      padding: 56px 60px 36px;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-nav { display: flex; gap: 32px; flex-wrap: wrap; }
+    .footer-nav a {
+      font-size: .7rem;
+      font-weight: 400;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color .3s;
+    }
+    .footer-nav a:hover { color: var(--gold); }
+
+    .footer-social { display: flex; gap: 16px; }
+    .social-link {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .social-link:hover { border-color: var(--gold); box-shadow: 0 0 16px var(--glow); }
+    .social-link svg { width: 16px; height: 16px; stroke: var(--cream-dim); fill: none; stroke-width: 1.4; transition: stroke .3s; }
+    .social-link:hover svg { stroke: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: .68rem;
+      color: var(--cream-dim);
+      letter-spacing: .1em;
+    }
+    .footer-tag {
+      font-size: .64rem;
+      color: var(--gold-dim);
+      letter-spacing: .1em;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ── KEYFRAMES ──────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      section { padding: 80px 40px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      #about-canvas { max-width: 100%; aspect-ratio: 16/9; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-item:nth-child(1) { grid-row: span 1; }
+      .portfolio-item:nth-child(4) { grid-row: span 1; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    @media (max-width: 768px) {
+      #nav { padding: 18px 24px; }
+      #nav.scrolled { padding: 12px 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 72px 24px; }
+      #stats { padding: 60px 24px; }
+      footer { padding: 44px 24px 28px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; grid-auto-rows: 260px; }
+      .portfolio-item:nth-child(1),
+      .portfolio-item:nth-child(4) { grid-row: span 1; }
+      .stats-row { flex-direction: column; }
+      .stat-block { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-block:last-child { border-bottom: none; }
+      .process-steps { flex-direction: column; align-items: center; gap: 36px; }
+      .process-steps::before { display: none; }
+      .process-step { max-width: 280px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; align-items: flex-start; }
+      .hero-stats { gap: 24px; }
+      .hero-stat-sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#process">Process</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="nav-cta">Book Consultation</a>
+</div>
+
+<!-- Navigation -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    MUKTTHA
+    <span class="dot"></span>
+    <span class="interiors">INTERIORS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Consultation</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Luxury Interiors &amp; Construction</p>
+    <h1 class="hero-h1">
+      Where Dreams<br>
+      Become<br>
+      <em>Spaces</em>
+    </h1>
+    <p class="hero-sub">Crafting extraordinary interiors and architectural spaces across South India since 2012</p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-gold magnetic-btn">Explore Our Work</a>
+      <a href="#portfolio" class="btn-outline magnetic-btn">View Portfolio</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">380+</div>
+        <div class="label">Projects</div>
+      </div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat">
+        <div class="num">12+</div>
+        <div class="label">Years</div>
+      </div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat">
+        <div class="num">50+</div>
+        <div class="label">Team</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-text">LUXURY INTERIORS • RESIDENTIAL DESIGN • COMMERCIAL SPACES • HOSPITALITY • RENOVATION • ARCHITECTURAL BUILDS • LANDSCAPE DESIGN • BESPOKE FURNITURE • </span>
+    <span class="marquee-text">LUXURY INTERIORS • RESIDENTIAL DESIGN • COMMERCIAL SPACES • HOSPITALITY • RENOVATION • ARCHITECTURAL BUILDS • LANDSCAPE DESIGN • BESPOKE FURNITURE • </span>
+    <span class="marquee-text">LUXURY INTERIORS • RESIDENTIAL DESIGN • COMMERCIAL SPACES • HOSPITALITY • RENOVATION • ARCHITECTURAL BUILDS • LANDSCAPE DESIGN • BESPOKE FURNITURE • </span>
+    <span class="marquee-text">LUXURY INTERIORS • RESIDENTIAL DESIGN • COMMERCIAL SPACES • HOSPITALITY • RENOVATION • ARCHITECTURAL BUILDS • LANDSCAPE DESIGN • BESPOKE FURNITURE • </span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <canvas id="about-canvas"></canvas>
+    </div>
+    <div class="about-text">
+      <span class="section-label reveal">Est. 2012 — Hyderabad</span>
+      <h2 class="section-heading reveal reveal-delay-1">Crafting <em>Timeless</em><br>Spaces Since 2012</h2>
+      <p class="reveal reveal-delay-2">Founded in the cultural heart of Hyderabad, Mukttha Interiors has grown into one of South India's most respected full-service design and construction studios. We blend heritage sensibility with contemporary vision to create spaces that transcend the ordinary.</p>
+      <p class="reveal reveal-delay-3">With 380+ completed projects spanning luxury residences, premium commercial interiors, boutique hospitality venues, and heritage restorations, our multidisciplinary team of 50+ designers and craftspeople brings an uncompromising eye to every square foot we touch.</p>
+      <div class="stat-pills reveal reveal-delay-4">
+        <div class="stat-pill">
+          <span class="pill-num">380+</span>
+          <span class="pill-label">Projects</span>
+        </div>
+        <div class="stat-pill">
+          <span class="pill-num">12</span>
+          <span class="pill-label">Years</span>
+        </div>
+        <div class="stat-pill">
+          <span class="pill-num">98%</span>
+          <span class="pill-label">Satisfaction</span>
+        </div>
+        <div class="stat-pill">
+          <span class="pill-num">50+</span>
+          <span class="pill-label">Team</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <span class="section-label reveal">What We Do</span>
+      <h2 class="section-heading reveal reveal-delay-1">Our <em>Expertise</em></h2>
+    </div>
+    <div class="services-grid">
+      <!-- Card 1 -->
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">01</div>
+        <div class="service-name">Interior Design</div>
+        <p class="service-desc">Holistic spatial design from concept to completion — furniture curation, material selection, lighting design, and styling that speaks your language.</p>
+        <span class="service-arrow">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </div>
+      <!-- Card 2 -->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">02</div>
+        <div class="service-name">Architecture &amp; Build</div>
+        <p class="service-desc">End-to-end architectural design and construction management, bringing structural ambition and interior elegance into seamless harmony.</p>
+        <span class="service-arrow">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </div>
+      <!-- Card 3 -->
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-num">03</div>
+        <div class="service-name">Residential Projects</div>
+        <p class="service-desc">From intimate apartments to grand villas, we craft homes that are deeply personal — reflecting the life, taste, and aspirations of each family.</p>
+        <span class="service-arrow">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </div>
+      <!-- Card 4 -->
+      <div class="service-card reveal reveal-delay-4">
+        <div class="service-num">04</div>
+        <div class="service-name">Commercial Spaces</div>
+        <p class="service-desc">Brand-defining environments for offices, retail, and showrooms — where design strategy meets spatial intelligence to drive performance and culture.</p>
+        <span class="service-arrow">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </div>
+      <!-- Card 5 -->
+      <div class="service-card reveal reveal-delay-5">
+        <div class="service-num">05</div>
+        <div class="service-name">Hospitality Design</div>
+        <p class="service-desc">Hotels, restaurants, cafés, and spas that immerse guests in a curated world — unforgettable atmospheres engineered for emotion and return visits.</p>
+        <span class="service-arrow">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </div>
+      <!-- Card 6 -->
+      <div class="service-card reveal reveal-delay-6">
+        <div class="service-num">06</div>
+        <div class="service-name">Renovation &amp; Restoration</div>
+        <p class="service-desc">Breathing new life into heritage structures and ageing spaces — preserving character while introducing modern comfort, efficiency, and beauty.</p>
+        <span class="service-arrow">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PORTFOLIO ══ -->
+<section id="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-header">
+      <span class="section-label reveal">Selected Work</span>
+      <h2 class="section-heading reveal reveal-delay-1">Our <em>Portfolio</em></h2>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal reveal-delay-1">
+        <div class="portfolio-bg">
+          <div class="portfolio-shimmer"></div>
+          <div class="portfolio-geo"><div class="geo-circle"></div></div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Residential</div>
+          <div class="portfolio-name">The Sundar Villa</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-2">
+        <div class="portfolio-bg">
+          <div class="portfolio-shimmer"></div>
+          <div class="portfolio-geo"><div class="geo-square"></div></div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Commercial</div>
+          <div class="portfolio-name">Meridian Office</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-3">
+        <div class="portfolio-bg">
+          <div class="portfolio-shimmer"></div>
+          <div class="portfolio-geo"><div class="geo-tri"></div></div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Renovation</div>
+          <div class="portfolio-name">Heritage Loft</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-4">
+        <div class="portfolio-bg">
+          <div class="portfolio-shimmer"></div>
+          <div class="portfolio-geo"><div class="geo-circle"></div></div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Residential</div>
+          <div class="portfolio-name">Lakeside Penthouse</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-5">
+        <div class="portfolio-bg">
+          <div class="portfolio-shimmer"></div>
+          <div class="portfolio-geo"><div class="geo-square"></div></div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Hospitality</div>
+          <div class="portfolio-name">The Terrace Café</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-6">
+        <div class="portfolio-bg">
+          <div class="portfolio-shimmer"></div>
+          <div class="portfolio-geo"><div class="geo-tri"></div></div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Kitchen</div>
+          <div class="portfolio-name">Modern Kitchen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS COUNTER ══ -->
+<section id="stats">
+  <div class="stats-row">
+    <div class="stat-block reveal reveal-delay-1">
+      <div class="stat-number" data-target="380" data-suffix="+">0</div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="stat-block reveal reveal-delay-2">
+      <div class="stat-number" data-target="12" data-suffix="">0</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-block reveal reveal-delay-3">
+      <div class="stat-number" data-target="500" data-suffix="+">0</div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat-block reveal reveal-delay-4">
+      <div class="stat-number" data-target="50" data-suffix="+">0</div>
+      <div class="stat-label">Expert Designers</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESS ══ -->
+<section id="process">
+  <div class="process-inner">
+    <div class="process-header">
+      <span class="section-label reveal">How We Work</span>
+      <h2 class="section-heading reveal reveal-delay-1">Our <em>Process</em></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <div class="step-num">01</div>
+        <div class="step-name">Discovery</div>
+        <p class="step-desc">Deep-dive consultation to understand your vision, lifestyle, and aspirations for the space.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 12h20M12 2l10 10-10 10"/><path d="M7 7l-5 5 5 5"/></svg>
+        </div>
+        <div class="step-num">02</div>
+        <div class="step-name">Design</div>
+        <p class="step-desc">3D concepts, mood boards, material palettes, and spatial plans refined with your input.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="step-num">03</div>
+        <div class="step-name">Planning</div>
+        <p class="step-desc">Detailed drawings, specifications, procurement, and a transparent project timeline.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div class="step-num">04</div>
+        <div class="step-name">Execution</div>
+        <p class="step-desc">Master craftspeople bring the design to life — on time, on budget, with zero compromise.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-5">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 7l-11 11-5-5"/></svg>
+        </div>
+        <div class="step-num">05</div>
+        <div class="step-name">Reveal</div>
+        <p class="step-desc">The breathtaking handover — your extraordinary space, styled and ready for living.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <span class="section-label reveal">Client Stories</span>
+    <h2 class="section-heading reveal reveal-delay-1">What Our <em>Clients</em> Say</h2>
+  </div>
+  <div class="testimonial-track-wrap">
+    <!-- Row 1 -->
+    <div class="testimonial-row testimonial-row-1">
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Mukttha transformed our Jubilee Hills villa into something from a magazine. Every detail was exquisite — from the custom millwork to the lighting design. They listened, they delivered, they stunned."</p>
+        <div class="t-client">Priya &amp; Arun Reddy</div>
+        <div class="t-project">Jubilee Hills Villa — Residential</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Our new office has become our biggest brand asset. Clients walk in and immediately understand who we are. The Mukttha team has an extraordinary ability to translate brand identity into space."</p>
+        <div class="t-client">Kiran Mehta</div>
+        <div class="t-project">Meridian Group — Commercial Office</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The restaurant's atmosphere is doing half our marketing. Guests spend an extra hour simply because they don't want to leave. Mukttha understood hospitality at a visceral level."</p>
+        <div class="t-client">Deepak &amp; Sunita Iyer</div>
+        <div class="t-project">The Terrace Café — Hospitality</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Working with Mukttha on our heritage bungalow was a revelation. They preserved every inch of history while making the space feel luminous and contemporary. Perfection."</p>
+        <div class="t-client">Nalini Krishnaswamy</div>
+        <div class="t-project">Heritage Loft — Restoration</div>
+      </div>
+      <!-- Duplicates for seamless loop -->
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Mukttha transformed our Jubilee Hills villa into something from a magazine. Every detail was exquisite — from the custom millwork to the lighting design. They listened, they delivered, they stunned."</p>
+        <div class="t-client">Priya &amp; Arun Reddy</div>
+        <div class="t-project">Jubilee Hills Villa — Residential</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Our new office has become our biggest brand asset. Clients walk in and immediately understand who we are. The Mukttha team has an extraordinary ability to translate brand identity into space."</p>
+        <div class="t-client">Kiran Mehta</div>
+        <div class="t-project">Meridian Group — Commercial Office</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The restaurant's atmosphere is doing half our marketing. Guests spend an extra hour simply because they don't want to leave. Mukttha understood hospitality at a visceral level."</p>
+        <div class="t-client">Deepak &amp; Sunita Iyer</div>
+        <div class="t-project">The Terrace Café — Hospitality</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Working with Mukttha on our heritage bungalow was a revelation. They preserved every inch of history while making the space feel luminous and contemporary. Perfection."</p>
+        <div class="t-client">Nalini Krishnaswamy</div>
+        <div class="t-project">Heritage Loft — Restoration</div>
+      </div>
+    </div>
+    <!-- Row 2 -->
+    <div class="testimonial-row testimonial-row-2">
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The penthouse overlooking Hussain Sagar is everything we dreamed. Mukttha blended the lake views with their material palette so elegantly — every room feels like a framed painting."</p>
+        <div class="t-client">Rahul &amp; Pooja Sharma</div>
+        <div class="t-project">Lakeside Penthouse — Residential</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"From the very first presentation, we knew Mukttha was different. Their process is meticulous, their communication impeccable, and the final result exceeded every expectation."</p>
+        <div class="t-client">Srikanth Nair</div>
+        <div class="t-project">Tech Campus — Commercial</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The custom kitchen they designed is the heart of our home. Every cabinet, countertop, and appliance placement was deliberate. Cooking in it is an absolute joy."</p>
+        <div class="t-client">Lakshmi &amp; Vivek Anand</div>
+        <div class="t-project">Modern Kitchen — Residential</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Mukttha delivered our 12-suite boutique hotel on schedule and massively beyond brief. Our occupancy jumped 40% after launch — guests mention the design in every review."</p>
+        <div class="t-client">Ravi Teja Goud</div>
+        <div class="t-project">Boutique Hotel — Hospitality</div>
+      </div>
+      <!-- Duplicates -->
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The penthouse overlooking Hussain Sagar is everything we dreamed. Mukttha blended the lake views with their material palette so elegantly — every room feels like a framed painting."</p>
+        <div class="t-client">Rahul &amp; Pooja Sharma</div>
+        <div class="t-project">Lakeside Penthouse — Residential</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"From the very first presentation, we knew Mukttha was different. Their process is meticulous, their communication impeccable, and the final result exceeded every expectation."</p>
+        <div class="t-client">Srikanth Nair</div>
+        <div class="t-project">Tech Campus — Commercial</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The custom kitchen they designed is the heart of our home. Every cabinet, countertop, and appliance placement was deliberate. Cooking in it is an absolute joy."</p>
+        <div class="t-client">Lakshmi &amp; Vivek Anand</div>
+        <div class="t-project">Modern Kitchen — Residential</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Mukttha delivered our 12-suite boutique hotel on schedule and massively beyond brief. Our occupancy jumped 40% after launch — guests mention the design in every review."</p>
+        <div class="t-client">Ravi Teja Goud</div>
+        <div class="t-project">Boutique Hotel — Hospitality</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <span class="section-label reveal">Let's Talk</span>
+      <h2 class="section-heading reveal reveal-delay-1">Begin Your <em>Journey</em></h2>
+      <p class="reveal reveal-delay-2" style="font-size:.86rem;color:var(--cream-dim);line-height:1.8;margin-bottom:48px;">Every extraordinary space starts with a conversation. Tell us about your project and our team will be in touch within 24 hours.</p>
+
+      <div class="contact-info-item reveal reveal-delay-3">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 10.9a16 16 0 006.09 6.09l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 18z"/></svg>
+        </div>
+        <div class="contact-info-text">
+          <div class="label">Phone</div>
+          <div class="value">+91 98765 43210</div>
+        </div>
+      </div>
+      <div class="contact-info-item reveal reveal-delay-4">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-info-text">
+          <div class="label">Email</div>
+          <div class="value">hello@muktthainteriors.com</div>
+        </div>
+      </div>
+      <div class="contact-info-item reveal reveal-delay-5">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contact-info-text">
+          <div class="label">Studio</div>
+          <div class="value">Film Nagar, Hyderabad<br>Telangana — 500 096</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form reveal reveal-delay-2" onsubmit="return false;">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fname">Full Name</label>
+          <input type="text" id="fname" placeholder="Your name" />
+        </div>
+        <div class="form-field">
+          <label for="femail">Email Address</label>
+          <input type="email" id="femail" placeholder="you@email.com" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fphone">Phone Number</label>
+          <input type="tel" id="fphone" placeholder="+91 " />
+        </div>
+        <div class="form-field">
+          <label for="ftype">Project Type</label>
+          <select id="ftype">
+            <option value="" disabled selected>Select type</option>
+            <option>Residential Design</option>
+            <option>Commercial Interior</option>
+            <option>Architecture &amp; Build</option>
+            <option>Hospitality Design</option>
+            <option>Renovation &amp; Restoration</option>
+            <option>Kitchen Design</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="fmsg">Tell Us About Your Project</label>
+        <textarea id="fmsg" placeholder="Describe your vision, space, timeline, and any inspirations…"></textarea>
+      </div>
+      <button type="submit" class="form-submit magnetic-btn">Send Enquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <a href="#" class="nav-logo">
+      MUKTTHA
+      <span class="dot"></span>
+      <span class="interiors">INTERIORS</span>
+    </a>
+    <nav class="footer-nav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="footer-social">
+      <!-- Instagram -->
+      <a href="#" class="social-link" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <!-- Pinterest -->
+      <a href="#" class="social-link" aria-label="Pinterest">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.19-.76 1.28-5.44 1.28-5.44s-.33-.66-.33-1.63c0-1.53.89-2.67 1.99-2.67.94 0 1.39.7 1.39 1.55 0 .94-.6 2.36-.91 3.67-.26 1.1.54 2 1.62 2 1.95 0 3.26-2.51 3.26-5.47 0-2.26-1.52-3.99-4.33-3.99-3.15 0-5.12 2.36-5.12 5 0 .91.27 1.56.69 2.06.19.23.22.32.15.58-.05.19-.16.64-.21.83-.07.26-.28.36-.52.26-1.47-.6-2.16-2.22-2.16-4.03 0-2.99 2.54-6.61 7.58-6.61 4.07 0 6.75 2.96 6.75 6.14 0 4.21-2.33 7.34-5.77 7.34-1.15 0-2.24-.62-2.61-1.32l-.72 2.76c-.26 1-.97 2.25-1.44 3.01C10.68 21.94 11.33 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+      </a>
+      <!-- LinkedIn -->
+      <a href="#" class="social-link" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Mukttha Interiors. All Rights Reserved.</span>
+    <span class="footer-tag">Where Dreams Become Spaces</span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── CURSOR ──────────────────────────────────────────────── */
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mouseX = 0, mouseY = 0;
+  let ringX  = 0, ringY  = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    dot.style.left = mouseX + 'px';
+    dot.style.top  = mouseY + 'px';
+  });
+
+  (function animateRing() {
+    ringX += (mouseX - ringX) * 0.1;
+    ringY += (mouseY - ringY) * 0.1;
+    ring.style.left = ringX + 'px';
+    ring.style.top  = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+
+  const hoverEls = document.querySelectorAll('a, button, .service-card, .portfolio-item, .stat-pill, .social-link');
+  hoverEls.forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  /* ── NAV SCROLL ──────────────────────────────────────────── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── HAMBURGER ───────────────────────────────────────────── */
+  const hamburger   = document.getElementById('hamburger');
+  const mobileMenu  = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open', open);
+    document.body.classList.toggle('mobile-menu-open', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.classList.remove('mobile-menu-open');
+    });
+  });
+
+  /* ── MAGNETIC BUTTONS ────────────────────────────────────── */
+  document.querySelectorAll('.magnetic-btn').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width  / 2;
+      const y = e.clientY - r.top  - r.height / 2;
+      btn.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px) scale(1.04)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+  /* ── INTERSECTION OBSERVER — REVEAL ──────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  /* ── COUNTER ANIMATION ───────────────────────────────────── */
+  const counters = document.querySelectorAll('.stat-number[data-target]');
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el     = e.target;
+      const target = +el.dataset.target;
+      const suffix = el.dataset.suffix || '';
+      const dur    = 2000;
+      const step   = 16;
+      const inc    = target / (dur / step);
+      let cur      = 0;
+      const tick   = () => {
+        cur = Math.min(cur + inc, target);
+        el.textContent = Math.floor(cur) + suffix;
+        if (cur < target) setTimeout(tick, step);
+      };
+      tick();
+      countObs.unobserve(el);
+    });
+  }, { threshold: 0.3 });
+  counters.forEach(c => countObs.observe(c));
+
+  /* ─────────────────────────────────────────────────────────
+     THREE.JS — HERO CANVAS
+  ──────────────────────────────────────────────────────────*/
+  (function initHero() {
+    if (typeof THREE === 'undefined') return;
+
+    const canvas   = document.getElementById('hero-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    renderer.setClearColor(0x07080A, 1);
+
+    const scene  = new THREE.Scene();
+    scene.fog    = new THREE.FogExp2(0x07080A, 0.015);
+    scene.background = new THREE.Color(0x07080A);
+
+    const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth / canvas.clientHeight, 0.1, 200);
+    camera.position.set(0, 0, 8);
+
+    /* Lighting */
+    scene.add(new THREE.AmbientLight(0xC9A84C, 0.3));
+    const pLight1 = new THREE.PointLight(0xC9A84C, 1.5, 60);
+    pLight1.position.set(5, 3, 5);
+    scene.add(pLight1);
+    const pLight2 = new THREE.PointLight(0xE8C96A, 0.8, 60);
+    pLight2.position.set(-4, -2, -4);
+    scene.add(pLight2);
+
+    /* Gold wireframe material */
+    const wireMat = new THREE.MeshBasicMaterial({ color: 0xC9A84C, wireframe: true, transparent: true, opacity: 0.15 });
+    const wireMat2 = new THREE.MeshBasicMaterial({ color: 0xC9A84C, wireframe: true, transparent: true, opacity: 0.2 });
+
+    /* Central room box — camera inside */
+    const roomGeo = new THREE.BoxGeometry(14, 8, 14);
+    const room    = new THREE.Mesh(roomGeo, wireMat);
+    scene.add(room);
+
+    /* Floating interior objects */
+    const objects = [];
+
+    function makeWire(geo, x, y, z, rx, ry, rz) {
+      const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xC9A84C, wireframe: true, transparent: true, opacity: 0.22 }));
+      mesh.position.set(x, y, z);
+      mesh.rotation.set(rx, ry, rz);
+      scene.add(mesh);
+      objects.push(mesh);
+      return mesh;
+    }
+
+    // Sofa-like box
+    makeWire(new THREE.BoxGeometry(2.2, 0.5, 0.8),  -2.2, -1.4, -1.5, 0, 0.4, 0);
+    // Table
+    makeWire(new THREE.BoxGeometry(1.2, 0.08, 0.8), -2.2, -1.1, -1.5, 0, 0.4, 0);
+    // Lamp cylinder
+    makeWire(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 8), 2.4, -0.7, -2, 0, 0, 0);
+    // Lamp shade
+    makeWire(new THREE.ConeGeometry(0.35, 0.45, 8), 2.4, 0.1, -2, 0, 0, 0);
+    // Abstract torus on table
+    makeWire(new THREE.TorusGeometry(0.3, 0.07, 8, 20), 0, 0.5, 0, 1.2, 0, 0);
+    // Decorative arch
+    makeWire(new THREE.TorusGeometry(0.8, 0.04, 6, 16, Math.PI), 0, 0, -5, 0, 0, 0);
+
+    /* Large orbiting torus ring */
+    const bigTorus = new THREE.Mesh(
+      new THREE.TorusGeometry(4, 0.04, 8, 80),
+      new THREE.MeshBasicMaterial({ color: 0xC9A84C, transparent: true, opacity: 0.12 })
+    );
+    bigTorus.rotation.x = Math.PI / 3;
+    scene.add(bigTorus);
+
+    /* Particles */
+    const pCount = 3000;
+    const pGeo   = new THREE.BufferGeometry();
+    const pos    = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const phi   = Math.acos(2 * Math.random() - 1);
+      const r     = 5 + Math.random() * 8;
+      pos[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
+      pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      pos[i * 3 + 2] = r * Math.cos(phi);
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pMat   = new THREE.PointsMaterial({ color: 0xC9A84C, size: 0.045, transparent: true, opacity: 0.6 });
+    const points = new THREE.Points(pGeo, pMat);
+    scene.add(points);
+
+    /* Resize */
+    function resize() {
+      const W = canvas.clientWidth;
+      const H = canvas.clientHeight;
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize, { passive: true });
+
+    /* Mouse parallax */
+    let mx = 0, my = 0;
+    window.addEventListener('mousemove', e => {
+      mx = (e.clientX / window.innerWidth  - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    /* Animate */
+    let t = 0;
+    (function animate() {
+      requestAnimationFrame(animate);
+      t += 0.006;
+
+      bigTorus.rotation.z += 0.003;
+      bigTorus.rotation.y += 0.001;
+
+      objects.forEach((o, i) => {
+        o.rotation.y += 0.003 * (i % 2 === 0 ? 1 : -1);
+        o.rotation.x += 0.001;
+      });
+
+      points.rotation.y += 0.0005;
+      // drift upward cycling
+      const pPositions = pGeo.attributes.position;
+      for (let i = 0; i < pCount; i++) {
+        pPositions.array[i * 3 + 1] += 0.003;
+        if (pPositions.array[i * 3 + 1] > 13) pPositions.array[i * 3 + 1] = -13;
+      }
+      pPositions.needsUpdate = true;
+
+      // Camera orbit & bob
+      camera.position.x = Math.sin(t * 0.18) * 1.4 + mx * 0.5;
+      camera.position.y = Math.sin(t * 0.22) * 0.7 + my * -0.3;
+      camera.position.z = 8 + Math.sin(t * 0.14) * 0.5;
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+    })();
+  })();
+
+  /* ─────────────────────────────────────────────────────────
+     THREE.JS — ABOUT CANVAS (torus knot sculpture)
+  ──────────────────────────────────────────────────────────*/
+  (function initAbout() {
+    if (typeof THREE === 'undefined') return;
+
+    const canvas   = document.getElementById('about-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+
+    function setSize() {
+      const W = canvas.clientWidth;
+      const H = canvas.clientHeight;
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H;
+      camera.updateProjectionMatrix();
+    }
+
+    const scene  = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+    camera.position.set(0, 0, 5);
+
+    const aLight = new THREE.AmbientLight(0xffffff, 0.2);
+    scene.add(aLight);
+    const pL1 = new THREE.PointLight(0xC9A84C, 2.5, 20);
+    pL1.position.set(3, 3, 3);
+    scene.add(pL1);
+    const pL2 = new THREE.PointLight(0xE8C96A, 1.2, 20);
+    pL2.position.set(-3, -2, 2);
+    scene.add(pL2);
+
+    /* Torus knot */
+    const knotGeo = new THREE.TorusKnotGeometry(1.3, 0.38, 160, 20, 2, 3);
+    const knotMat = new THREE.MeshStandardMaterial({
+      color: 0xC9A84C,
+      metalness: 0.85,
+      roughness: 0.25,
+      wireframe: false,
+    });
+    const knot = new THREE.Mesh(knotGeo, knotMat);
+    scene.add(knot);
+
+    /* Outer ring */
+    const outerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.4, 0.025, 8, 80),
+      new THREE.MeshBasicMaterial({ color: 0xC9A84C, transparent: true, opacity: 0.3 })
+    );
+    outerRing.rotation.x = Math.PI / 4;
+    scene.add(outerRing);
+
+    window.addEventListener('resize', setSize, { passive: true });
+    setSize();
+
+    let t2 = 0;
+    (function animateAbout() {
+      requestAnimationFrame(animateAbout);
+      t2 += 0.008;
+      knot.rotation.x = t2 * 0.45;
+      knot.rotation.y = t2 * 0.6;
+      outerRing.rotation.z = t2 * 0.25;
+      outerRing.rotation.y = t2 * 0.1;
+      renderer.render(scene, camera);
+    })();
+  })();
+
+})();
+</script>
+</body>
+</html>
